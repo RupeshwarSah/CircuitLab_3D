@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "assets": {
+    "resistor": {
+      "key": "resistor",
+      "url": "/models/resistor.ef98b87f8e8f.glb",
+      "sourceVersion": "1.0.0",
+      "requiredNodes": [
+        "pin_a",
+        "pin_b"
+      ],
+      "requiredMaterials": [
+        "bands"
+      ],
+      "boundsMm": {
+        "min": [
+          -0.245,
+          -0.65,
+          -1.178
+        ],
+        "max": [
+          10.405,
+          3.008,
+          1.178
+        ]
+      },
+      "bytes": 39040,
+      "triangles": 1572,
+      "drawCalls": 3
+    },
+    "led": {
+      "key": "led",
+      "url": "/models/led.687fb4bde4ec.glb",
+      "sourceVersion": "1.0.0",
+      "requiredNodes": [
+        "pin_anode",
+        "pin_cathode",
+        "led_lens"
+      ],
+      "requiredMaterials": [
+        "led_lens",
+        "led_glow"
+      ],
+      "boundsMm": {
+        "min": [
+          -0.542,
+          -0.67,
+          -1.819
+        ],
+        "max": [
+          2.782,
+          5.502,
+          1.819
+        ]
+      },
+      "bytes": 39152,
+      "triangles": 1624,
+      "drawCalls": 3
+    },
+    "switch": {
+      "key": "switch",
+      "url": "/models/switch.a91455f73530.glb",
+      "sourceVersion": "1.0.0",
+      "requiredNodes": [
+        "pin_a",
+        "pin_b",
+        "switch_lever"
+      ],
+      "requiredMaterials": [],
+      "boundsMm": {
+        "min": [
+          -0.56,
+          -0.745,
+          -1.95
+        ],
+        "max": [
+          5.64,
+          6.88,
+          1.95
+        ]
+      },
+      "bytes": 34920,
+      "triangles": 1152,
+      "drawCalls": 4
+    },
+    "battery": {
+      "key": "battery",
+      "url": "/models/battery.aa28910a45e7.glb",
+      "sourceVersion": "1.0.0",
+      "requiredNodes": [
+        "pin_positive",
+        "pin_negative"
+      ],
+      "requiredMaterials": [],
+      "boundsMm": {
+        "min": [
+          -23.5,
+          0,
+          -13
+        ],
+        "max": [
+          23.5,
+          17.035,
+          13
+        ]
+      },
+      "bytes": 37416,
+      "triangles": 1296,
+      "drawCalls": 4
+    },
+    "multimeter": {
+      "key": "multimeter",
+      "url": "/models/multimeter.68a0abbf82f8.glb",
+      "sourceVersion": "1.0.0",
+      "requiredNodes": [
+        "dial_pivot",
+        "display",
+        "jack_red",
+        "jack_black"
+      ],
+      "requiredMaterials": [],
+      "boundsMm": {
+        "min": [
+          -24.185,
+          0,
+          -39.045
+        ],
+        "max": [
+          24.185,
+          16.59,
+          39.045
+        ]
+      },
+      "bytes": 244644,
+      "triangles": 7736,
+      "drawCalls": 7
+    },
+    "probe": {
+      "key": "probe",
+      "url": "/models/probe.e23f6702a3d8.glb",
+      "sourceVersion": "1.0.0",
+      "requiredNodes": [
+        "probe_tip",
+        "probe_tail"
+      ],
+      "requiredMaterials": [
+        "probe_grip"
+      ],
+      "boundsMm": {
+        "min": [
+          -1.8,
+          0,
+          -1.8
+        ],
+        "max": [
+          1.8,
+          32,
+          1.8
+        ]
+      },
+      "bytes": 27308,
+      "triangles": 1328,
+      "drawCalls": 2
+    },
+    "workbench": {
+      "key": "workbench",
+      "url": "/models/workbench.908ac88351d4.glb",
+      "sourceVersion": "1.0.0",
+      "requiredNodes": [],
+      "requiredMaterials": [],
+      "boundsMm": {
+        "min": [
+          -29.37,
+          0,
+          -18.19
+        ],
+        "max": [
+          28.716,
+          43.867,
+          18.034
+        ]
+      },
+      "bytes": 359380,
+      "triangles": 16348,
+      "drawCalls": 5
+    }
+  }
+}

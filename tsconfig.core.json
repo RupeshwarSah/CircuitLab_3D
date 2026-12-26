@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022"],
+    "types": [],
+    "composite": true,
+    "tsBuildInfoFile": "./.cache/tsconfig.core.tsbuildinfo"
+  },
+  "include": ["src/model/**/*.ts", "src/board/**/*.ts", "src/sim/**/*.ts"],
+  "exclude": ["**/*.test.ts"]
+}

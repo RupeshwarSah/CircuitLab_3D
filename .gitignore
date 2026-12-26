@@ -1,0 +1,66 @@
+# Dependencies, builds and compiler output
+node_modules/
+/dist/
+/build/
+/out/
+.vite/
+*.tsbuildinfo
+*.tsbuildinfo.*
+
+# Test runs, traces and reports
+coverage/
+playwright-report/
+playwright/.cache/
+playwright/.auth/
+blob-report/
+test-results/
+/.playwright/
+/.playwright-browsers/
+
+# Local tools, downloaded Blender distributions and intermediate exports.
+# Keep assets/blender/ sources and the published GLBs in public/models/.
+.cache/
+/.tools/
+/blender-[0-9]*-linux-*/
+/blender-[0-9]*-linux-*.tar.*
+/blender-[0-9]*-windows-*.zip
+/blender-[0-9]*-macos-*.dmg
+__pycache__/
+*.py[cod]
+*.blend[0-9]*
+*.blend@
+*.blend.tmp
+*.blendcache/
+/.venv/
+
+# Private machine settings and credentials
+*.local
+.env
+.env.*
+!.env.example
+.npmrc
+.aws/
+.ssh/
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+/.codex/auth.json
+/.codex/sessions/
+/.codex/history.jsonl
+
+# Logs, temporary files and local editor state
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+/.idea/
+/tmp/
+/temp/

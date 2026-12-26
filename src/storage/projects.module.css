@@ -1,0 +1,153 @@
+.dialog {
+  box-sizing: border-box;
+  width: min(540px, 94vw);
+  max-height: 90dvh;
+  padding: 0;
+  color: var(--text, #f4f6f8);
+  background: var(--surface, #171b20);
+  border: 1px solid var(--border, #30363e);
+  border-radius: 16px;
+  box-shadow: 0 24px 80px #0008;
+  font: 14px/1.5 system-ui, sans-serif;
+}
+
+.dialog::backdrop {
+  background: rgb(5 8 11 / 68%);
+}
+
+.dialog section {
+  padding: 20px;
+}
+
+.dialog header, .dialog li, .dialog form, .dialog button {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.dialog header {
+  justify-content: space-between;
+}
+
+.dialog h2 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -.03em;
+}
+
+.dialog p, .empty {
+  color: var(--muted, #aab2bd);
+  margin: 6px 0 18px;
+  font-size: 13px;
+}
+
+.dialog p[role=alert] {
+  color: #ffc778;
+  overflow-wrap: anywhere;
+}
+
+.dialog fieldset, .dialog ul {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.dialog ul {
+  margin-bottom: 16px;
+  max-height: 48dvh;
+  overflow-y: auto;
+}
+
+.dialog li {
+  padding: 12px 4px;
+  border-top: 1px solid var(--border, #30363e);
+}
+
+.dialog form {
+  width: 100%;
+}
+
+.dialog button, .dialog input {
+  color: inherit;
+  background: #242a31;
+  border: 1px solid var(--border, #30363e);
+  padding: 7px 12px;
+  border-radius: 8px;
+  min-height: 34px;
+  font: 500 13px/1.35 system-ui, sans-serif;
+}
+
+.dialog button {
+  justify-content: center;
+  cursor: pointer;
+}
+
+.dialog button[title], .dialog header button {
+  padding: 8px;
+  background: transparent;
+  border-color: transparent;
+}
+
+.dialog button:hover {
+  background: #30363e;
+}
+
+.dialog button:disabled {
+  cursor: default;
+  opacity: .6;
+}
+
+.dialog :focus-visible {
+  outline: 2px solid var(--accent, #47e2be);
+  outline-offset: 1px;
+}
+
+.dialog .open, .dialog input, .info, .dialog strong {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dialog .open {
+  text-align: left;
+}
+
+.info {
+  display: grid;
+  gap: 3px;
+}
+
+.info strong {
+  color: var(--text, #f4f6f8);
+  font-size: 14px;
+}
+
+.info time {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted, #aab2bd);
+}
+
+.dialog .primary, .dialog .action, .empty svg {
+  color: var(--accent, #47e2be);
+}
+
+.dialog .danger, .dialog .remove:hover {
+  color: #ff9d99;
+}
+
+.empty {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  text-align: center;
+  padding: 25px 12px;
+  border-radius: 10px;
+  background: #111519;
+}
+
+.empty strong {
+  color: var(--text, #f4f6f8);
+  font-size: 15px;
+}

@@ -1,0 +1,77 @@
+.popover,
+.dialog {
+  color-scheme: dark;
+  color: #f4f6f8;
+  font: 13px/1.5 Inter, system-ui, sans-serif;
+  background: #171b20;
+  box-sizing: border-box;
+  padding: 0;
+  border: 1px solid #363e47;
+  box-shadow: 0 18px 54px #0008;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.popover {
+  position: fixed;
+  inset: auto;
+  width: 200px;
+  margin: 0;
+}
+
+.popover::backdrop { background: transparent; }
+.popover > div { padding: 6px; }
+.popover hr { border: 0; border-top: 1px solid #30363d; margin: 5px 2px; }
+.popover svg { width: 16px; height: 16px; color: #aebac3; }
+
+.dialog {
+  margin: auto;
+  width: min(400px, calc(100vw - 32px));
+}
+
+.dialog::backdrop { background: #06090db0; backdrop-filter: blur(3px); }
+.dialog > div { padding: 20px; }
+.dialog h2 { font-size: 18px; font-weight: 650; letter-spacing: -0.025em; margin: 0; }
+.dialog p { margin: 10px 0; color: #b9c4cf; }
+.dialog strong { color: #fff; }
+.dialog header, .dialog footer { display: flex; align-items: center; gap: 8px; }
+.dialog header { justify-content: space-between; margin-bottom: 16px; }
+.dialog footer { justify-content: flex-end; margin-top: 22px; flex-wrap: wrap; }
+.dialog label { font-weight: 550; }
+.dialog input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 6px;
+  border: 1px solid #424a53;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #0d1115;
+  font: inherit;
+  color: #fff;
+}
+
+.dialog button, .popover button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  padding: 6px 12px;
+  font: inherit;
+  font-weight: 550;
+  border-radius: 6px;
+  border: none;
+  background: #30363d;
+  color: inherit;
+  cursor: pointer;
+}
+
+.dialog header button { background: transparent; min-height: 28px; padding: 6px; }
+.popover button { width: 100%; background: transparent; }
+.dialog .primary { background: #47e2be; color: #0f2420; }
+.dialog .danger { background: #ffab86; color: #2d1509; }
+.popover button:hover, .dialog header button:hover { background: #282e35; }
+.popover button:hover svg { color: #47e2be; }
+.dialog button:disabled { opacity: .55; cursor: default; }
+.dialog button:enabled:hover { filter: brightness(1.15); }
+.dialog :focus-visible, .popover :focus-visible { outline: 2px solid #47e2be; outline-offset: 2px; }
