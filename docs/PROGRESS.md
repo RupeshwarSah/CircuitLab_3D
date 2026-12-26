@@ -1,5 +1,58 @@
 # CircuitLab 3D progress
 
+## 2026-12-26 — V2 planning, awaiting approval
+
+The lead `/root` created the first local commit on `main`,
+`a6693fcf4bfd585fcfb8524825d69a74893adca6`, and verified the annotated `v1.0.0`
+tag resolves to it. Planning continued on `feature/advanced-electronics-lab`.
+No remotes were configured. [PLAN_V2.md](PLAN_V2.md) is a proposal. V2 implementation,
+engine compilation, new dependencies, data conversion and project packs have not started.
+
+The lead inspected the V1 build in Chromium at 1440×900. Measured yaw stopped at
+−83.1° on two successive right drags. An upward drag stopped at 60.2° polar.
+Top and Fit restored their preset directions. The starter stayed at +2.130 V with
+no undo entry. These observations agree with the clamps in the current camera rig.
+The engine comparison used upstream documentation. No SPICE runtime or license
+combination has been validated in this project.
+
+### V2 planning reviews
+
+All 20 native agents below returned read-only findings. The
+[assignment table](PLAN_V2.md#9-native-agent-assignments-and-dependencies) defines future
+ownership. These reviews provide planning evidence only.
+
+| Native ID | Completed review and recommendation |
+| --- | --- |
+| `/root/workbench` | Camera limits, target bounds, damping and focus. Separate presets from fit and preserve cursor zoom. |
+| `/root/interaction` | Pointer arbitration and loose-wire updates. Use per-board transforms and reusable geometry. |
+| `/root/topology` | Scope contacts to instances and preserve meter orientation through hierarchical expansion. |
+| `/root/review_architecture` | Compare extended TypeScript with a gated ngspice worker and audit linked modules. |
+| `/root/led` | Define device approximation levels and tests for semiconductor and IC behavior. |
+| `/root/meter_engine` | Use accepted timestamps, weighted RMS and explicit validity windows. |
+| `/root/part_tools` | Consolidate duplicate defaults and derive inspector controls from definitions. |
+| `/root/editor` | Assign run IDs at dispatch and reject stale replies after electrical edits. |
+| `/root/storage` | Preserve V1 stores and drafts, validate all embedded dependencies and migrate copies. |
+| `/root/parts_3d` | Share footprint offsets and named pivots across Blender and the runtime. |
+| `/root/review_3d` | Verify actual lead tips, fallback picking and batched instance IDs. |
+| `/root/visual_qa` | Separate wire and orbit timing gates and serialize memory-heavy jobs. |
+| `/root/desktop` | Keep the central viewport and add a resizable analysis panel. |
+| `/root/meter_ui` | Bind dual-channel traces and logic states to bounded simulation buffers. |
+| `/root/accessibility` | Separate keyboard focus and hover, add keyboard pan and accessible connectivity lists. |
+| `/root/lesson_engine` | Validate data-only lesson rules and require fresh measurements. |
+| `/root/experiments` | Educational projects only. Define portable packs, analytical values and publication evidence. |
+| `/root/electrical_qa` | Design independent reference fixtures and tolerances for automated testing. |
+| `/root/browser_qa` | Extend browser coverage to migration, cancelled edits, meter faults and context restoration. |
+| `/root/review_dc` | Continuous independent verification only. Define adversarial numerical, UI and regression gates and independent fix checks. |
+
+The final plan review by `/root/review_architecture` identified an ambiguous module
+expansion limit and a missing owner for the board schema. The revised plan exempts
+flat V1 saves from module limits, requires a 257-part migration fixture and assigns
+the shared board contracts to the lead. `/root/review_dc` checked the analytical
+examples and recommended explicit sweep resolution, energy accounting, stable RMS
+and deterministic digital event rules. The lead incorporated these checks and
+verified the 20-ID roster, local links and table structure. The examples are
+analytical expectations. No V2 software or laboratory project has been built.
+
 ## 2026-12-26 — V1 checkpoint
 
 The lead `/root` inspected the original uncommitted checkout on `main`, its agent
