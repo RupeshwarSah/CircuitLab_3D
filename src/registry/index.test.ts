@@ -22,10 +22,8 @@ test.each(kinds)('%s defaults and schema are consistent', (model) => {
     for (const n of [p.min, p.max]) expect(validParams(model, { ...params, [key]: n })).toBe(true)
     for (const n of [NaN, Infinity, p.min - 1, p.max + 1])
       expect(validParams(model, { ...params, [key]: n })).toBe(false)
-    if (p.choices) {
-      expect(p.choices.length).toBe(p.max + 1)
-      expect(validParams(model, { ...params, [key]: 0.5 })).toBe(false)
-    }
+    if (p.choices) expect(p.choices.length).toBe(p.max + 1)
+    if (p.choices || p.integer) expect(validParams(model, { ...params, [key]: p.min + 0.5 })).toBe(false)
     const missing = { ...params }
     delete missing[key]
     expect(validParams(model, missing)).toBe(false)

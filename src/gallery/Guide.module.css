@@ -1,0 +1,49 @@
+.guide {
+  padding: 15px;
+  border-block: 1px solid #303841;
+  background: #171e24;
+  font-size: 12px;
+}
+.guide summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #51ddbf;
+}
+.guide h4 {
+  font-weight: 500;
+  margin: 12px 0 6px;
+}
+.guide p {
+  color: #c7cfd7;
+  line-height: 1.6;
+  margin: 8px 0;
+}
+.guide button {
+  display: flex;
+  width: 100%;
+  background: #252d35;
+  align-items: center;
+  gap: 9px;
+  padding: 8px;
+  color: inherit;
+  border: 1px solid #3b4953;
+  border-radius: 7px;
+  margin: 4px 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.guide button:hover {
+  border-color: #51ddbf;
+}
+.guide small {
+  display: block;
+  color: #b2bdc6;
+}
+.guide strong {
+  margin-left: auto;
+  color: #ffcf64;
+  font:
+    12px 'JetBrains Mono Variable',
+    monospace;
+}

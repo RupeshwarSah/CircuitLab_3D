@@ -100,3 +100,81 @@ test.each(['capacitor', 'inductor'] as const)(
     expect(phaseDeg[0]).toBeCloseTo(model === 'capacitor' ? 90 : -90, 8)
   },
 )
+
+test.each(['dflip', 'counter'] as const)('%s captures positive edges of a real sine source', (model) => {
+  const flip = model === 'dflip'
+  // With a 5 V peak and 2.5 V threshold the first rising edge is at T/12.
+  const setup = fixture(model, flip ? [5, null, null] : [null, 0, null])
+  const clock: Component = {
+    kind: 'device',
+    model: 'ac',
+    id: 'CLK',
+    rotationDeg: 0,
+    pins: { a: 'A30', b: 'A32' },
+    params: { ...defaults('ac'), amplitude: 5 },
+  }
+  const doc = parseDocument(
+    {
+      ...setup,
+      components: [...setup.components, clock],
+      wires: [
+        { id: 'CLK1', start: 'C30', end: flip ? 'C11' : 'C10', color: '#2288ff', bends: [] },
+        { id: 'GND', start: 'C32', end: 'C20', color: '#111111', bends: [] },
+      ],
+    },
+    board,
+  )
+  const { traces, diagnostics } = transient(doc, {
+    duration: 0.003,
+    samples: 301,
+    probes: [{ red: 'E12', black: 'E20' }],
+  })
+  expect(diagnostics).toEqual([])
+  expect([0, 20, 80, 120, 180, 220].map((i) => traces[0]![i])).toEqual(
+    flip ? [0, 5, 5, 5, 5, 5] : [0, 5, 5, 0, 0, 5],
+  )
+})
+
+test('555 astable output period follows the two resistors and storage capacitor', () => {
+  const setup = fixture('timer', [null, null, null])
+  const doc = parseDocument(
+    {
+      ...setup,
+      components: [
+        ...setup.components,
+        {
+          kind: 'battery',
+          id: 'V1',
+          voltageVolts: 5,
+          pins: { positive: 'A15', negative: 'A9' },
+          rotationDeg: 0,
+        },
+        { kind: 'resistor', id: 'R1', resistanceOhms: 10000, pins: { a: 'B11', b: 'B15' }, rotationDeg: 0 },
+        { kind: 'resistor', id: 'R2', resistanceOhms: 10000, pins: { a: 'H10', b: 'H14' }, rotationDeg: 0 },
+        {
+          kind: 'device',
+          model: 'capacitor',
+          id: 'C1',
+          params: defaults('capacitor'),
+          pins: { a: 'D10', b: 'D9' },
+          rotationDeg: 180,
+        },
+      ],
+      wires: [
+        { id: 'W1', start: 'F10', end: 'C10', color: '#2288ff', bends: [] },
+        { id: 'W2', start: 'F14', end: 'C11', color: '#2255ff', bends: [] },
+      ],
+    },
+    board,
+  )
+  const { traces, diagnostics, time } = transient(doc, {
+    duration: 0.08,
+    samples: 4001,
+    probes: [{ red: 'E12', black: 'E9' }],
+  })
+  expect(diagnostics).toEqual([])
+  const falls = time.filter((_, i) => i > 0 && traces[0]![i - 1]! > 2.5 && traces[0]![i]! < 2.5)
+  const period = Math.LN2 * (10000 + 2 * 10000) * 1e-6
+  expect(falls.length).toBeGreaterThanOrEqual(3)
+  expect(Math.abs((falls[2]! - falls[1]!) / period - 1)).toBeLessThan(0.02)
+})

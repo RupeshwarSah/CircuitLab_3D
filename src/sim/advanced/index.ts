@@ -13,6 +13,7 @@ export const messages: Record<string, string> = {
   'contradictory-source': 'Voltage source conflict. Check wiring and polarity.',
   'redundant-source': 'Ideal source loop. Remove the extra source or add series resistance.',
   'invalid-netlist': 'Invalid parameters. Check component values and pins.',
+  'timer-oscillating': 'The timer has no stable DC state. Use the oscilloscope for its transient output.',
   'device-nonconvergence': 'Device states failed to converge. Check bias and feedback.',
   'unsupported-ac': 'AC sweep supports linear RLC networks only. Remove nonlinear parts from this circuit.',
   'unsupported-model': 'Unsupported electrical model.',

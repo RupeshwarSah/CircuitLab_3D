@@ -12,7 +12,7 @@ test('part numbers and aliases resolve to supported models', () => {
   expect(entries.filter((item) => matches(item, 'LM358 OP-AMP')).map((entry) => entry.id)).toEqual([
     'opamp',
   ])
-  expect(entries.filter((item) => matches(item, '555'))).toEqual([])
+  expect(entries.filter((item) => matches(item, 'NE555')).map((entry) => entry.id)).toEqual(['timer'])
 })
 
 test('a variant retains model, aliases and compatible appearance', () => {

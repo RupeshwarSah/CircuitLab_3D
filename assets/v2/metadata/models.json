@@ -296,6 +296,75 @@
     "batches": 2,
     "bytes": 34588
   },
+  "timer": {
+    "url": "/v2/components/timer.glb",
+    "pins": {
+      "pin_0": [
+        0,
+        0,
+        0
+      ],
+      "pin_1": [
+        2.54,
+        0,
+        0
+      ],
+      "pin_2": [
+        5.08,
+        0,
+        0
+      ]
+    },
+    "triangles": 1154,
+    "batches": 2,
+    "bytes": 36896
+  },
+  "dflip": {
+    "url": "/v2/components/dflip.glb",
+    "pins": {
+      "pin_0": [
+        0,
+        0,
+        0
+      ],
+      "pin_1": [
+        2.54,
+        0,
+        0
+      ],
+      "pin_2": [
+        5.08,
+        0,
+        0
+      ]
+    },
+    "triangles": 1140,
+    "batches": 2,
+    "bytes": 36236
+  },
+  "counter": {
+    "url": "/v2/components/counter.glb",
+    "pins": {
+      "pin_0": [
+        0,
+        0,
+        0
+      ],
+      "pin_1": [
+        2.54,
+        0,
+        0
+      ],
+      "pin_2": [
+        5.08,
+        0,
+        0
+      ]
+    },
+    "triangles": 1146,
+    "batches": 2,
+    "bytes": 36592
+  },
   "ac": {
     "url": "/v2/instruments/ac.glb",
     "pins": {

@@ -55,3 +55,31 @@ test('all saved half and full adder truth-table rows', () => {
     }
   }
 })
+
+test('555 gallery oscillator switches at both thresholds with the predicted period', () => {
+  const { file, checks } = projects.find((project) => project.id === 'timer')!
+  const { red, black } = checks[0]!
+  const capacitor = file.document.components.find((part) => part.id === 'C1')!
+  if (capacitor.kind !== 'device') throw Error('Missing timing capacitor')
+  const run = transient(file.document, {
+    duration: 0.01,
+    samples: 4001,
+    probes: [
+      { red, black },
+      { red: capacitor.pins.a!, black },
+    ],
+  })
+  expect(run.diagnostics).toEqual([])
+  const output = run.traces[0]!
+  const voltage = run.traces[1]!
+  const falls: number[] = []
+  for (let i = 1; i < output.length; i++) {
+    if (output[i] === output[i - 1]) continue
+    const falling = output[i] === 0
+    expect(voltage[i - 1]).toBeCloseTo(falling ? 10 / 3 : 5 / 3, 1)
+    if (falling) falls.push(run.time[i]!)
+  }
+  expect(falls.length).toBeGreaterThanOrEqual(4)
+  expect(falls[0]).toBeCloseTo(0.002 * Math.log(3), 4)
+  expect(falls[1]! - falls[0]!).toBeCloseTo(0.003 * Math.log(2), 4)
+})

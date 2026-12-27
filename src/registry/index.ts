@@ -248,6 +248,38 @@ const definitions: Record<Model, Omit<Definition, 'asset' | 'placement'>> = {
     pins: row(['a', 'Input'], ['out', 'Output']),
     description: 'Inverts a logic level. Single gate with implicit power.',
   },
+  timer: {
+    category: 'Analog ICs',
+    name: '555 timer',
+    prefix: 'T',
+    aliases: ['NE555', 'LM555', 'astable oscillator'],
+    pins: row(['a', 'Trigger and threshold'], ['b', 'Discharge'], ['out', 'Output']),
+    description:
+      'Astable module. Connect R1 from supply to b, R2 from b to a and C from a to ground. Match the supply voltage and view the output on the scope.',
+    parameters: { high: value('Supply voltage', 'V', 5, 5, 15) },
+    modes: nonlinear,
+  },
+  dflip: {
+    ...gate,
+    name: 'D flip-flop',
+    prefix: 'FF',
+    aliases: ['74HC74', 'SN74HC74', 'DFF', 'memory'],
+    pins: row(['a', 'Data D'], ['b', 'Clock'], ['out', 'Output Q']),
+    description: 'Captures D on each rising clock edge and holds it at Q. Starts low on each acquisition.',
+  },
+  counter: {
+    ...gate,
+    name: 'Counter',
+    prefix: 'CNT',
+    aliases: ['frequency divider', 'divide by 2N', 'binary counter'],
+    pins: row(['a', 'Clock'], ['b', 'Reset · active high'], ['out', 'Output Q']),
+    description:
+      'Q starts low and toggles every N rising clock edges. Set N to a whole number. Hold reset low to count.',
+    parameters: {
+      ...gate.parameters,
+      halfPeriod: { ...value('Edges per toggle', '', 1, 1, 128), integer: true },
+    },
+  },
 }
 
 // Resolve V1 by key in the versioned assets manifest, V2 by module URL.
@@ -288,7 +320,7 @@ export function validParams(model: Model, params: Readonly<Record<string, number
         Number.isFinite(n) &&
         n >= p.min &&
         n <= p.max &&
-        (!p.choices || Number.isInteger(n))
+        (!(p.choices || p.integer) || Number.isInteger(n))
       )
     })
   )

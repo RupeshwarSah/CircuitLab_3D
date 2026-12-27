@@ -16,6 +16,9 @@ export const models = [
   'or',
   'xor',
   'not',
+  'timer',
+  'dflip',
+  'counter',
 ] as const
 export type DeviceModel = (typeof models)[number]
 export type Model = DeviceModel | 'resistor' | 'battery' | 'switch' | 'led'
@@ -26,6 +29,7 @@ export interface Parameter {
   max: number
   default: number
   choices?: readonly string[]
+  integer?: boolean
 }
 export interface Definition {
   name: string

@@ -117,6 +117,42 @@
       "display": "1.8417 V"
     },
     {
+      "id": "timer",
+      "mode": "transient",
+      "red": "A36",
+      "black": "I35",
+      "seconds": 0.001,
+      "expected": 5,
+      "display": "5 V"
+    },
+    {
+      "id": "timer",
+      "mode": "transient",
+      "red": "A36",
+      "black": "I35",
+      "seconds": 0.0025,
+      "expected": 0,
+      "display": "0 V"
+    },
+    {
+      "id": "timer",
+      "mode": "transient",
+      "red": "A36",
+      "black": "I35",
+      "seconds": 0.0035,
+      "expected": 5,
+      "display": "5 V"
+    },
+    {
+      "id": "timer",
+      "mode": "transient",
+      "red": "A36",
+      "black": "I35",
+      "seconds": 0.0045,
+      "expected": 0,
+      "display": "0 V"
+    },
+    {
       "id": "zener",
       "mode": "dc",
       "red": "I37",
@@ -147,6 +183,60 @@
       "black": "I32",
       "expected": 3.75,
       "display": "+3.750 V"
+    },
+    {
+      "id": "counter",
+      "mode": "transient",
+      "red": "J34",
+      "black": "I33",
+      "seconds": 0.0005,
+      "expected": 5,
+      "display": "5 V"
+    },
+    {
+      "id": "counter",
+      "mode": "transient",
+      "red": "J34",
+      "black": "I33",
+      "seconds": 0.0015,
+      "expected": 0,
+      "display": "0 V"
+    },
+    {
+      "id": "counter",
+      "mode": "transient",
+      "red": "J34",
+      "black": "I33",
+      "seconds": 0.0025,
+      "expected": 5,
+      "display": "5 V"
+    },
+    {
+      "id": "dflip",
+      "mode": "transient",
+      "red": "A34",
+      "black": "I16",
+      "seconds": 0.0005,
+      "expected": 0,
+      "display": "0 V"
+    },
+    {
+      "id": "dflip",
+      "mode": "transient",
+      "red": "A34",
+      "black": "I16",
+      "seconds": 0.0015,
+      "expected": 5,
+      "display": "5 V"
+    },
+    {
+      "id": "dflip",
+      "mode": "transient",
+      "red": "A34",
+      "black": "I16",
+      "seconds": 0.0025,
+      "expected": 0,
+      "display": "0 V"
     },
     {
       "id": "full-adder",

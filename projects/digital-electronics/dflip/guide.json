@@ -1,0 +1,32 @@
+{
+  "category": "Digital electronics",
+  "objective": "See how a rising edge samples data and holds the result.",
+  "theory": "The 1 kHz clock rises past 2.5 V at 0.25, 1.25 and 2.25 ms. The 500 Hz data input is then 1.25, 3.75 and 1.25 V. Q holds low, high and low in turn.",
+  "instructions": "Use the logic analyzer with a 2.5 V threshold. Probe Q on A and data FG2 on B, then compare Q to clock FG1.",
+  "checks": [
+    {
+      "expected": 0,
+      "mode": "transient",
+      "seconds": 0.0005,
+      "red": "A34",
+      "black": "I16",
+      "observed": 0
+    },
+    {
+      "expected": 5,
+      "mode": "transient",
+      "seconds": 0.0015,
+      "red": "A34",
+      "black": "I16",
+      "observed": 5
+    },
+    {
+      "expected": 0,
+      "mode": "transient",
+      "seconds": 0.0025,
+      "red": "A34",
+      "black": "I16",
+      "observed": 0
+    }
+  ]
+}

@@ -43,6 +43,13 @@ For implicitly powered outputs use a common reference. Within each connected cir
 | Comparator, [LM393](https://www.ti.com/lit/ds/symlink/lm393.pdf) | Single comparator module 7 × 6 × 2.5, 3 + − out | Same gain, rails and driven output as op-amp. LM393's open collector is absent | Experimental DT. Threshold detector |
 | AND, OR, XOR · [74HC08](https://www.ti.com/lit/ds/symlink/sn74hc08.pdf), 74HC32, 74HC86 | Single gate module 7 × 6 × 2.5, 3 A B out | Logic high H = 1–15 V, input asserted above H/2. Both, either or exactly one asserted respectively. Output 0 or H through 10 Ω | Simplified DT. Truth tables and adders |
 | Inverter, 74HC04 | Single gate module 7 × 6 × 2.5, 2 A out | Same range and threshold. Output high for A ≤ H/2 | Simplified DT. Inversion |
+| 555 timer, [NE555](https://www.ti.com/lit/ds/symlink/ne555.pdf) | Astable carrier 7 × 6 × 2.5, 3 trigger/threshold discharge output | Supply H = 5–15 V. Set latch at H/3, clear at 2H/3. Discharge connects through 5 Ω when low | Experimental DT. External RC oscillator |
+| D flip-flop, [74HC74](https://www.ti.com/lit/ds/symlink/sn74hc74.pdf) | Single register module 7 × 6 × 2.5, 3 D clock Q | H = 1–15 V. Initially low. Capture D on each low-to-high transition of clock above H/2 | Simplified DT. Sample and hold a logic bit |
+| Counter, generic divide-by-2N | Divider module 7 × 6 × 2.5, 3 clock reset Q | H = 1–15 V, N = 1–128 whole rising edges per toggle. A high reset clears Q and count. Same input threshold as gates | Simplified DT. Divide 1 kHz to 250 Hz with N = 2 |
+
+For a 555 astable, connect R1 from the supply to discharge, R2 from discharge to the joined trigger/threshold input and C from that input to ground. Set H to the supply voltage. The oscillator has no stable DC operating point. Use the scope and estimate its steady period as ln(2) × (R1 + 2R2) × C when R1 and R2 greatly exceed 5 Ω. Two 10 kΩ resistors and 1 µF give about 20.79 ms. Ignore the first charge from zero when measuring period.
+
+Each transient acquisition starts with low register and counter outputs. Both sample the solved inputs at discrete time steps. Start the clock low and allow multiple samples per pulse. The DC result for these two modules is their initial state.
 
 ## Bench instruments
 
@@ -64,9 +71,9 @@ These are engineering targets only. Proposed module dimensions and design ranges
 | P1 momentary push button, [B3F family](https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3f.pdf) | 6 × 6 × 4.3 mm module with 2 A B terminals, released/pressed | Time-dependent normally open contact with press/release events. RC debouncing |
 | P2 transformer | Generic 20 × 16 × 15 mm teaching module, 4 primary dot, primary return, secondary dot, secondary return. 1 mH–10 H per winding, coupling 0–0.999 | Coupled inductors with M = k√(L1 L2) and independent references. T/A turns ratio |
 | P2 N-channel JFET, [J112](https://www.onsemi.com/pdf/datasheet/j111-d.pdf) | TO-92 about 5 × 4 × 5 mm, 3 drain source gate. Cutoff −5 to −1 V, IDSS ≥5 mA | Depletion law with gate junction, DC transfer and T analog switch |
-| P3 timer, [NE555](https://www.ti.com/lit/ds/symlink/ne555.pdf) | DIP-8 about 10 × 6.4 mm, GND TRIG OUT /RESET CTRL THRES DISCH VCC. 5–15 V | Two comparators, latch, control divider, output and discharge transistor with event timing. T astable oscillator |
-| P3 D flip-flop, [74HC74](https://www.ti.com/lit/ds/symlink/sn74hc74.pdf) | DIP-14 about 19 × 6.4 mm, /CLR1 D1 CLK1 /PRE1 Q1 /Q1 GND /Q2 Q2 /PRE2 CLK2 D2 /CLR2 VCC. 2–6 V | Two edge-triggered bits with asynchronous preset and clear. T frequency divider |
-| P3 binary counter, [74HC161](https://www.ti.com/lit/ds/symlink/sn74hc161.pdf) | DIP-16 about 19 × 6.4 mm, /CLR CLK A B C D ENP GND /LOAD ENT QD QC QB QA RCO VCC. 2–6 V | Four stored bits, load, reset, enables and carry. T modulo counter |
+| P3 full timer package, [NE555](https://www.ti.com/lit/ds/symlink/ne555.pdf) | DIP-8 about 10 × 6.4 mm, GND TRIG OUT /RESET CTRL THRES DISCH VCC. 5–15 V | Separate trigger, reset, control and supply pins. T monostable and voltage-controlled timing |
+| P3 full dual flip-flop package, [74HC74](https://www.ti.com/lit/ds/symlink/sn74hc74.pdf) | DIP-14 about 19 × 6.4 mm, /CLR1 D1 CLK1 /PRE1 Q1 /Q1 GND /Q2 Q2 /PRE2 CLK2 D2 /CLR2 VCC. 2–6 V | Two edge-triggered bits with asynchronous preset and clear. T frequency divider |
+| P3 parallel 4-bit counter, [74HC161](https://www.ti.com/lit/ds/symlink/sn74hc161.pdf) | DIP-16 about 19 × 6.4 mm, /CLR CLK A B C D ENP GND /LOAD ENT QD QC QB QA RCO VCC. 2–6 V | Four stored bits, load, reset, enables and carry. T modulo counter |
 | P3 seven-segment display, [SC56-11EWA](https://www.kingbrightusa.com/images/catalog/spec/sc56-11ewa.pdf) | 12.7 × 19 mm face, 10 e d common c DP b a common f g. Target 0–10 mA per segment | Eight LED paths sharing cathodes and current-driven rendering. D/T numeric output |
 | P3 buzzer | Generic Ø12 × 9 mm active unit, 2 + − contacts. Target 3–5 V | Load current and voltage threshold with state indicator. D/T alarm |
 
@@ -79,4 +86,4 @@ These are engineering targets only. Proposed module dimensions and design ranges
 
 ## Reproduce the catalogue checks
 
-Run `npm run test:e2e -- tests/e2e/registry.spec.ts`. The first test lays out the full set of parts without wiring them, so floating-node diagnostics on that board are expected. It checks search by name and part number, placement, pin labels, inspector values and asset requests where WebGL is available. Separate tests check independent capacitor values, inductor edits and six powered outputs using the virtual multimeter. The registry unit tests exercise all 16 new electrical models with explicit bias or AC/transient fixtures.
+Run `npm run test:e2e -- tests/e2e/registry.spec.ts`. The first test lays out the full set of parts without wiring them, so floating-node diagnostics on that board are expected. It checks search by name and part number, placement, pin labels, inspector values and asset requests where WebGL is available. Separate tests check independent capacitor values, inductor edits and six powered outputs using the virtual multimeter. The registry unit tests exercise all 19 new electrical models with explicit bias or AC/transient fixtures.

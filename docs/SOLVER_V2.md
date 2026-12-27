@@ -70,6 +70,36 @@ probes to 16 and sweep points to 2048. Floating nodes, ideal source loops,
 failed convergence and unsupported modes produce diagnostics. A failed
 acquisition leaves the corresponding channels empty.
 
+## Stateful teaching modules
+
+All three models use a 10 Ω output driver. Their supply and ground are implicit.
+They expose selected functions through three terminals. They omit package-level
+timing, propagation delay, supply current and additional control pins.
+
+- **[555 astable](https://www.ti.com/lit/ds/symlink/ne555.pdf).** The timing input
+  A ties trigger and threshold together. Set High to the external supply level.
+  Wire R1 from supply to discharge B, R2 from B to A and C from A to ground.
+  A previous timing sample at or below High/3 sets the output. A sample at or
+  above 2·High/3 clears it, connecting B to ground through 5 Ω. Between these
+  levels the latch holds. A DC analysis without a stable state reports the
+  oscillation and suggests the scope. For R1 = R2 = 10 kΩ and C = 100 nF,
+  the ideal high interval is ln(2)·(R1+R2)·C ≈ 1.386 ms and the low interval
+  is approximately ln(2)·R2·C ≈ 0.693 ms. The first charge from zero takes
+  ln(3)·(R1+R2)·C ≈ 2.197 ms. Discharge resistance and sampling shift the period.
+- **[D flip-flop](https://www.ti.com/lit/ds/symlink/sn74hc74.pdf).** On a rising
+  edge at B, Q captures data A. It holds that value until another rising edge.
+- **[Counter](https://www.ti.com/lit/ds/symlink/sn74hc161.pdf).** The teaching
+  divider exposes one output. Every N rising edges of clock A toggle Q,
+  giving f_out = f_clock/(2N) for N = 1…128. Reset B is active high and clears
+  Q and the count independently of the clock.
+
+The two digital modules start low for DC and at each new acquisition. An
+initially high clock is not an edge. All registers read settled input voltages
+at the same sample before new outputs are applied. A register used as a clock
+for another stage can therefore incur one sample of latency. Edges between
+samples can be missed. For timing measurements, reduce the time scale until
+the result stabilizes.
+
 ## Verification
 
 Run `npm test -- src/sim src/registry`. The

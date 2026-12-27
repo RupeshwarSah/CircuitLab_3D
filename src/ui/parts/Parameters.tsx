@@ -29,7 +29,7 @@ export function Parameters({ preset }: { preset: Preset }) {
               name={key}
               min={field.min}
               max={field.max}
-              step="any"
+              step={field.integer ? 1 : 'any'}
               title={field.min + ' – ' + field.max + ' ' + field.unit}
               defaultValue={preset.params[key]}
             />

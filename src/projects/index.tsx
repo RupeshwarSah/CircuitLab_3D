@@ -129,7 +129,9 @@ export function useProjects({ document, progress, onInsert, onLoad, onError, onN
     setSaving(true)
     try {
       await store.save(next)
-      setActive((current) => (current === active ? { file: next, named: true, dirty: false } : current))
+      setActive((current) =>
+        current === active ? { ...current, file: next, named: true, dirty: false } : current,
+      )
       onNotice('Project saved in this browser.')
     } catch (error) {
       report(error)
@@ -239,7 +241,9 @@ export function useProjects({ document, progress, onInsert, onLoad, onError, onN
         ? 'Saved'
         : 'Local project'
   return {
-    openGallery: (project: SaveFile) => request(fresh(project.name, project.document)),
+    openGallery: (project: SaveFile) =>
+      request({ ...fresh(project.name, project.document), guideId: project.id }),
+    guideId: active.guideId,
     projectName: file.name,
     saveStatus,
     onProject,

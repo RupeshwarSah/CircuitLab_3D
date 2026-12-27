@@ -44,12 +44,15 @@ test('search, place and inspect every catalogue footprint', async ({ page }, inf
     opamp: 'LM358',
     comparator: 'LM393',
     xor: '74HC86',
+    timer: 'NE555',
+    dflip: '74HC74',
+    counter: 'frequency divider',
     battery: 'battery',
   }
   for (const [i, model] of parts.entries()) {
     const { name, pins, parameters } = registry[model]
-    const column = 3 + 6 * (i % 10)
-    const row = i < 10 ? 'C' : 'H'
+    const column = 3 + 5 * (i % 12)
+    const row = i < 12 ? 'C' : 'H'
     await test.step(name, async () => {
       await add(page, model, row + column, searches[model] ?? name)
       if (i >= models.length) return

@@ -35,16 +35,17 @@ export function Scope({ lab, state }: { lab: Lab; state: LabState }) {
     history: { document },
   } = state
   const ref = useRef<HTMLDialogElement>(null)
-  const [mode, setMode] = useState(0)
-  const [time, setTime] = useState(0.0005)
+  const { scopeSetup: setup } = state
+  const [mode, setMode] = useState(setup?.frequency ? 1 : 0)
+  const [time, setTime] = useState((setup?.seconds ?? 0) > 0.01 ? 0.05 : 0.0005)
   const [trigger, setTrigger] = useState('Free')
   const [level, setLevel] = useState(0)
   const [threshold, setThreshold] = useState(2.5)
-  const [scale, setScale] = useState([1, 1])
+  const [scale, setScale] = useState([setup?.scale ?? 1, 1])
   const [currents, setCurrents] = useState(['', ''])
   const [excitation, setExcitation] = useState('')
-  const [start, setStart] = useState(1)
-  const [stop, setStop] = useState(100000)
+  const [start, setStart] = useState(setup?.frequency ? setup.frequency / 100 : 1)
+  const [stop, setStop] = useState(setup?.frequency ? setup.frequency * 100 : 100000)
   const ac = mode === 1,
     logic = mode === 2
   const sources = document.components.filter(
@@ -133,7 +134,12 @@ export function Scope({ lab, state }: { lab: Lab; state: LabState }) {
       </nav>
       <main>
         <section>
-          <Trace time={time * 10} series={series} {...(ac ? { hz: frequencies } : {})} />
+          <Trace
+            initial={setup?.seconds ? setup.seconds / (setup.seconds > 0.01 ? 0.5 : 0.005) : 0.5}
+            time={time * 10}
+            series={series}
+            {...(ac ? { hz: frequencies } : {})}
+          />
           {ac && fc !== null && <p>−3 dB from start · {format(fc)} Hz</p>}
           {ac && start >= stop && <p>Stop frequency must exceed start.</p>}
           {ac && start <= 0 && <p>Use a positive start frequency.</p>}

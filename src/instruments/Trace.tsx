@@ -9,8 +9,18 @@ interface Series {
   scale: number
   offset: number
 }
-export function Trace({ series, time, hz }: { series: Series[]; time: number; hz?: number[] }) {
-  const [at, setAt] = useState(0.5)
+export function Trace({
+  series,
+  time,
+  hz,
+  initial,
+}: {
+  initial: number
+  series: Series[]
+  time: number
+  hz?: number[]
+}) {
+  const [at, setAt] = useState(initial)
   const count = series[0]?.values.length ?? 0
   const cursor = Math.round(at * (count - 1))
   const step = time / (count - 1)
@@ -80,7 +90,7 @@ export function Trace({ series, time, hz }: { series: Series[]; time: number; hz
           {series.map((s) => {
             const m = metrics(s.values, step)
             return (
-              <div className={styles.metrics} key={s.name}>
+              <div className={styles.metrics} data-channel={s.name} key={s.name}>
                 <b>{s.name}</b>
                 {hz ? (
                   <span>

@@ -84,3 +84,27 @@ test('inspector follows selection, exposes applicable actions and clears stale r
   fireEvent.click(button('Delete'))
   expect(handlers.onDelete).toHaveBeenCalledOnce()
 })
+
+test('counter inspector accepts whole edge counts and blocks fractional edits', () => {
+  const onParams = vi.fn()
+  render(
+    <Inspector
+      {...actions()}
+      onParams={onParams}
+      selection={{
+        id: 'CNT1',
+        kind: 'device',
+        device: { model: 'counter', params: { high: 5, halfPeriod: 1 } },
+      }}
+    />,
+  )
+  const edges = screen.getByRole('spinbutton', { name: 'Edges per toggle' })
+  expect(edges).toHaveAttribute('step', '1')
+  fireEvent.change(edges, { target: { value: '1.5' } })
+  expect(edges).toBeInvalid()
+  fireEvent.click(button('Apply parameters'))
+  expect(onParams).not.toHaveBeenCalled()
+  fireEvent.change(edges, { target: { value: '3' } })
+  fireEvent.click(button('Apply parameters'))
+  expect(onParams).toHaveBeenCalledWith({ high: 5, halfPeriod: 3 })
+})

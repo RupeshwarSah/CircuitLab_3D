@@ -1,6 +1,7 @@
 import { registry, validParams } from '../../registry'
 import type { Branch, Netlist } from '../contracts'
 import { Matrix } from './matrix'
+import { sequential } from './sequential'
 
 export type Island = Netlist['circuits'][number]
 type Device = Extract<Branch, { kind: 'device' }>
@@ -24,7 +25,8 @@ function signal(branch: Device, time: number) {
   const p = branch.params
   // Keep exact sample boundaries on the correct side of a pulse edge.
   const raw = time * p.frequency!
-  const cycles = raw + 4 * Number.EPSILON * Math.max(raw, 1)
+  const discontinuous = p.waveform === 1 || p.waveform === 3
+  const cycles = discontinuous ? raw + 4 * Number.EPSILON * Math.max(raw, 1) : raw
   const phase = cycles - Math.floor(cycles)
   let normalized: number
   switch (p.waveform ?? 0) {
@@ -88,6 +90,7 @@ export function compile(island: Island, mode: Sample['mode']) {
     }
     if (isSource(b) && b.from === b.to) throw new Error('source-short')
   }
+  const memory = sequential(branches)
   let previous: State | undefined
   function assemble(sample: Sample, guess: Vector, first: boolean): State {
     const m = new Matrix(n, ac)
@@ -216,6 +219,13 @@ export function compile(island: Island, mode: Sample['mode']) {
           const drive = controlled(out, ground, a, b, -0.1 * gain, 0)
           return (x, im) => load(x, im) + drive(x, im)
         }
+        case 'timer':
+        case 'dflip':
+        case 'counter': {
+          const q = memory.output(id)
+          if (model === 'timer' && !q) admittance(b, ground, 1 / 5)
+          return admittance(pins.out!, ground, 0.1, q ? -0.1 * p.high! : 0)
+        }
         case 'and':
         case 'or':
         case 'xor':
@@ -244,23 +254,42 @@ export function compile(island: Island, mode: Sample['mode']) {
     }
     return { x: m.solve(sample.mode === 'dc'), meter }
   }
-  function solve(sample: Sample) {
-    let guess: Vector = previous?.x ?? new Float64Array(n)
+  function settle(sample: Sample, initial?: State) {
+    let guess: Vector = initial?.x ?? new Float64Array(n)
     for (let step = 0; step < 32; step++) {
       const state = assemble(sample, guess, step === 0)
       if (
         !nonlinear ||
         (step > 0 && state.x.every((x, i) => Math.abs(x - guess[i]!) <= 1e-10 * (1 + Math.abs(x))))
       ) {
-        previous = state
-        return {
-          voltage: (net: string, im = false) => voltage(state.x, net, im),
-          current: (id: string, im = false) => state.meter.get(id)!(state.x, im),
-        }
+        return state
       }
       guess = state.x
     }
     throw new Error('device-nonconvergence')
   }
-  return solve
+  const read = (state: State) => (net: string) => voltage(state.x, net)
+  return function solve(sample: Sample) {
+    // During transients the timing capacitor controls the *next* step.
+    if (previous && sample.mode === 'time') memory.timers(read(previous))
+    let state = settle(sample, previous)
+    if (sample.mode === 'dc') {
+      // A DC fixed point must agree with the comparator state. A correctly
+      // wired 555 astable instead alternates discharge on/off forever.
+      for (let pass = 0; memory.timers(read(state)); pass++) {
+        if (pass >= 8) throw new Error('timer-oscillating')
+        state = settle(sample, state)
+      }
+    } else if (sample.mode === 'time') {
+      if (!previous && memory.timers(read(state))) state = settle(sample, state)
+      // All registers sample simultaneously. Re-solve loads with the new
+      // outputs, without taking a second capacitor or inductor time step.
+      if (memory.registers(read(state))) state = settle(sample, state)
+    }
+    previous = state
+    return {
+      voltage: (net: string, im = false) => voltage(state.x, net, im),
+      current: (id: string, im = false) => state.meter.get(id)!(state.x, im),
+    }
+  }
 }

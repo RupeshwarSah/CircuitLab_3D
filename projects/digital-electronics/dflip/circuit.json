@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "dflip",
+  "name": "D flip-flop",
+  "updatedAtIso": "2026-12-27T00:00:00Z",
+  "document": {
+    "schemaVersion": 1,
+    "boardLayoutId": "bb830",
+    "components": [
+      {
+        "id": "FG1",
+        "rotationDeg": 0,
+        "pins": {
+          "a": "C14",
+          "b": "C16"
+        },
+        "kind": "device",
+        "model": "generator",
+        "params": {
+          "waveform": 2,
+          "amplitude": 2.5,
+          "frequency": 1000,
+          "offset": 2.5,
+          "duty": 0.5
+        }
+      },
+      {
+        "id": "FG2",
+        "rotationDeg": 0,
+        "pins": {
+          "a": "H14",
+          "b": "H16"
+        },
+        "kind": "device",
+        "model": "generator",
+        "params": {
+          "waveform": 2,
+          "amplitude": 2.5,
+          "frequency": 500,
+          "offset": 2.5,
+          "duty": 0.5
+        }
+      },
+      {
+        "id": "FF1",
+        "rotationDeg": 0,
+        "pins": {
+          "a": "C32",
+          "b": "C33",
+          "out": "C34"
+        },
+        "kind": "device",
+        "model": "dflip",
+        "params": {
+          "high": 5
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "W1",
+        "start": "A14",
+        "end": "A33",
+        "bends": [],
+        "color": "#49ce85"
+      },
+      {
+        "id": "W2",
+        "start": "A16",
+        "end": "J16",
+        "bends": [],
+        "color": "#5196f8"
+      },
+      {
+        "id": "W3",
+        "start": "J14",
+        "end": "A32",
+        "bends": [],
+        "color": "#49ce85"
+      }
+    ]
+  },
+  "experiment": null
+}

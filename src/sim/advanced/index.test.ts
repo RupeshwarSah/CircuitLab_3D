@@ -309,3 +309,106 @@ it('supports independent channels on separate islands even if one source is shor
   expect(t.traces[0]![100]).toBeCloseTo(1)
   expect(t.traces[1]).toBeNull()
 })
+
+it('times a 555 astable from external R1, R2 and C, with no DC equilibrium', () => {
+  const c = 100e-9,
+    r1 = 10_000,
+    r2 = 10_000
+  const doc = circuit(
+    battery('A1', 'A6'),
+    resistor('B1', 'B4', r1, 'R1'),
+    resistor('C4', 'C3', r2, 'R2'),
+    device('capacitor', { a: 'D3', b: 'D6' }, { capacitance: c }),
+    device('timer', { a: 'A3', b: 'A4', out: 'A5' }),
+  )
+  const dcResult = solveCircuit(buildNetlist(doc, board), 1).circuits[0]!
+  expect(dcResult.diagnostics[0]?.code).toBe('timer-oscillating')
+  const t = transient(doc, { duration: 0.008, samples: 4001, probes: [probe, { red: 'E3', black: 'E6' }] })
+  expect(t.diagnostics).toEqual([])
+  const q = t.traces[0]!,
+    timing = t.traces[1]!
+  const changes = q.flatMap((x, i) => (i > 0 && x !== q[i - 1] ? [i] : []))
+  expect(q[0]).toBe(5)
+  expect(changes.length).toBeGreaterThanOrEqual(5)
+  for (const i of changes) {
+    expect(Math.abs(timing[i - 1]! - (q[i] === 5 ? 5 / 3 : 10 / 3))).toBeLessThan(0.01)
+  }
+  const [fall, rise, fallAgain] = changes.map((i) => t.time[i]!)
+  expect(Math.abs(fall! - Math.log(3) * (r1 + r2) * c)).toBeLessThan(5e-6)
+  // During low, the discharge transistor grounds b through 5 Ω.
+  const parallel = (5 * r1) / (5 + r1),
+    bias = (5 * 5) / (5 + r1)
+  const low = (r2 + parallel) * c * Math.log((10 / 3 - bias) / (5 / 3 - bias))
+  expect(Math.abs(rise! - fall! - low)).toBeLessThan(6e-6)
+  expect(Math.abs(fallAgain! - rise! - Math.LN2 * (r1 + r2) * c)).toBeLessThan(6e-6)
+})
+
+it('finds a static 555 latch solution with an externally fixed timing input', () => {
+  for (const supply of [1, 4]) {
+    const doc = circuit(
+      battery('A1', 'A4', supply),
+      resistor('B1', 'B2'),
+      device('timer', { a: 'C1', b: 'C2', out: 'C3' }),
+    )
+    expect(dc(doc, 'D3', 'D4')).toBeCloseTo(supply === 1 ? 5 : 0)
+    expect(dc(doc, 'D2', 'D4')).toBeCloseTo(supply === 1 ? supply : (supply * 5) / 1005)
+  }
+})
+
+const clockSource = device('generator', { a: 'A2', b: 'A6' }, { amplitude: 5, waveform: 3 })
+it('samples D on rising clock edges and holds between them', () => {
+  const doc = circuit(
+    clockSource,
+    device('generator', { a: 'A1', b: 'B6' }, { amplitude: 5, waveform: 3, frequency: 400 }, 'Data'),
+    device('dflip', { a: 'C1', b: 'C2', out: 'C5' }),
+  )
+  const capture = () => transient(doc, { duration: 0.004, samples: 401, probes: [probe] })
+  const t = capture()
+  expect(t.diagnostics).toEqual([])
+  // D is high at 1 ms, low at 2 ms, high at 3 ms. CLK starts high.
+  expect([0, 99, 100, 125, 199, 200, 299, 300, 399, 400].map((i) => t.traces[0]![i])).toEqual([
+    0, 0, 5, 5, 5, 0, 0, 5, 5, 0,
+  ])
+  expect(capture().traces).toEqual(t.traces)
+})
+it('updates a D register pair simultaneously on a shared clock', () => {
+  const doc = circuit(
+    clockSource,
+    battery('A1', 'B6'),
+    device('dflip', { a: 'C1', b: 'C2', out: 'C3' }, {}, 'D1'),
+    device('dflip', { a: 'D3', b: 'D2', out: 'D5' }, {}, 'D2'),
+  )
+  const t = transient(doc, { duration: 0.003, samples: 301, probes: [{ red: 'E3', black: 'E6' }, probe] })
+  expect(t.traces[0]![100]).toBe(5)
+  expect(t.traces[1]![100]).toBe(0)
+  expect(t.traces[1]![200]).toBe(5)
+})
+it('divides by 2N rising edges and resets the count asynchronously', () => {
+  const counter = device('counter', { a: 'B2', b: 'B1', out: 'B5' }, { halfPeriod: 2 })
+  const capture = (reset: Component) =>
+    transient(circuit(clockSource, reset, counter), { duration: 0.006, samples: 601, probes: [probe] })
+  const divided = capture(battery('A1', 'B6', 0))
+  expect(divided.diagnostics).toEqual([])
+  expect([0, 100, 199, 200, 300, 399, 400, 599, 600].map((i) => divided.traces[0]![i])).toEqual([
+    0, 0, 0, 5, 5, 5, 0, 0, 5,
+  ])
+  // Active high from 2.5 to 2.75 ms, between clock edges.
+  const reset = capture(
+    device(
+      'generator',
+      { a: 'A1', b: 'B6' },
+      { frequency: 400, waveform: 3, duty: 0.1, amplitude: 5 },
+      'Reset',
+    ),
+  )
+  expect([200, 249, 250, 300, 399, 400, 500, 600].map((i) => reset.traces[0]![i])).toEqual([
+    5, 5, 0, 0, 0, 5, 0, 0,
+  ])
+})
+
+it('distinguishes a sine starting at threshold from a clock already high', () => {
+  const clock = device('ac', { a: 'A2', b: 'A6' }, { amplitude: 2.5, offset: 2.5 })
+  const counter = device('counter', { a: 'B2', b: 'B6', out: 'B5' })
+  const t = transient(circuit(clock, counter), { duration: 0.001, samples: 101, probes: [probe] })
+  expect(t.traces[0]!.slice(0, 2)).toEqual([0, 5])
+})

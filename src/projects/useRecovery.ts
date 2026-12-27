@@ -5,6 +5,7 @@ import {
 } from '../storage'
 
 export interface Workspace {
+  guideId?:string
   file: SaveFile
   named: boolean
   dirty: boolean

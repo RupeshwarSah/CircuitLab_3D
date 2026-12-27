@@ -21,6 +21,7 @@ export type PartKind = Component['kind'] | 'wire'
 export type Tool = PlacementInput['tool'] | 'select' | 'series' | 'probe' | 'bend'
 type Probe = 'red' | 'black'
 interface State {
+  scopeSetup: { id: number; frequency: number | null; seconds: number | null; scale: number } | null
   scopeOpen: boolean
   scopeProbes: readonly (string | null)[]
   preset: Preset | null
@@ -110,6 +111,7 @@ function startup(document: CircuitDocument, previous?: Analysis): State {
     ...idle,
     scopeProbes: [null, null, null, null],
     scopeOpen: false,
+    scopeSetup: null,
     history: createHistory(document),
     analysis: analyze(document, meter, previous),
     progress: null,
@@ -348,6 +350,8 @@ export function createLab(initial: CircuitDocument = demo) {
     pick,
     pickDevice,
     params,
+    connectVoltage: (red: string, black: string) =>
+      setMeter({ mode: 'voltage', connection: 'probes', red, black }),
     openScope: () => set({ scopeOpen: true }),
     move,
     remove,

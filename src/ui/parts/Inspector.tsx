@@ -1,4 +1,4 @@
-import { registry, type Preset } from '../../registry'
+import { registry, validParams, type Preset } from '../../registry'
 import { Parameters, readParams } from './Parameters'
 import { useState } from 'react'
 import { Check, Move, RotateCw, SlidersHorizontal, Trash2, TriangleAlert } from 'lucide-react'
@@ -189,7 +189,9 @@ function Selected({
           key={id + JSON.stringify(device.params)}
           onSubmit={(event) => {
             event.preventDefault()
-            onParams(readParams(new FormData(event.currentTarget), device.model))
+            const params = readParams(new FormData(event.currentTarget), device.model)
+            if (validParams(device.model, params)) onParams(params)
+            else event.currentTarget.reportValidity()
           }}
         >
           <Parameters preset={device} />

@@ -1,3 +1,5 @@
+import { Guide } from './gallery/Guide'
+import { projects as galleryProjects } from './gallery/projects'
 import { Gallery } from './gallery'
 import { Scope } from './instruments/Scope'
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
@@ -101,6 +103,7 @@ export function App() {
         onSeries={() => lab.insert()}
         seriesLabel={aPin ? aPin.componentId + ' · ' + aPin.pin : undefined}
       />
+      {projects.guideId && !part && <Guide key={state.generation} id={projects.guideId} lab={lab} />}
       {experiment && progress && (
         <LessonPanel
           key={state.generation}
@@ -167,7 +170,7 @@ export function App() {
       onHelp={() => setPopup('help')}
     >
       <Stage lab={lab} state={state} />
-      <Scope key={state.generation} lab={lab} state={state} />
+      <Scope key={state.generation + '-' + (state.scopeSetup?.id ?? 0)} lab={lab} state={state} />
       {projects.dialogs}
       {popup === 'gallery' && (
         <Gallery
@@ -181,6 +184,8 @@ export function App() {
       {popup === 'help' && <Help onClose={() => setPopup(null)} />}
       {popup === 'lessons' && (
         <ExperimentPicker
+          onGallery={() => setPopup('gallery')}
+          count={galleryProjects.length}
           onClose={() => setPopup(null)}
           onStart={(e) => {
             setPopup(null)

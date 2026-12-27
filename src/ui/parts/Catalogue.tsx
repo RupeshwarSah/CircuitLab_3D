@@ -1,3 +1,4 @@
+import { readModelCard } from './modelCard'
 import { useState } from 'react'
 import { models, registry, validParams, type DeviceModel, type Preset } from '../../registry'
 import { Explorer } from './Explorer'
@@ -26,9 +27,10 @@ function Sheet({
   entry: Option
   select: (id: string) => void
 }) {
+  const [imported, setImported] = useState<Preset | null>(null)
   const [editing, setEditing] = useState(false)
   const [error, setError] = useState('')
-  const preset = entry.preset
+  const preset = imported ?? entry.preset
   if (!preset)
     return (
       <>
@@ -93,7 +95,7 @@ function Sheet({
         </p>
         <label>
           Variant name
-          <input name="name" required maxLength={80} autoFocus />
+          <input name="name" defaultValue={imported?.variant} required maxLength={80} autoFocus />
         </label>
         <Parameters preset={preset} />
         {device && (
@@ -127,6 +129,7 @@ function Sheet({
           <button
             type="button"
             onClick={() => {
+              setImported(null)
               setEditing(false)
               setError('')
             }}
@@ -146,6 +149,38 @@ function Sheet({
           .join(' · ')}
       </p>
       <small>Part numbers are search aids. These teaching models use simplified pinouts.</small>
+      {model === 'nmos' && (
+        <details>
+          <summary>Import a SPICE model card</summary>
+          <form
+            onSubmit={(event) => {
+              event.preventDefault()
+              try {
+                setImported(readModelCard(String(new FormData(event.currentTarget).get('card'))))
+                setEditing(true)
+                setError('')
+              } catch (err) {
+                setError((err as Error).message)
+              }
+            }}
+          >
+            <p>
+              Only the NMOS level 1 threshold and gain are mapped. The lab assumes W/L = 1 and ignores body
+              effects. Use SI numbers without suffixes.
+            </p>
+            <label>
+              SPICE model card
+              <input
+                name="card"
+                required
+                maxLength={512}
+                placeholder=".MODEL MyFET NMOS (LEVEL=1 VTO=2 KP=0.1)"
+              />
+            </label>
+            <button>Review parameters</button>
+          </form>
+        </details>
+      )}
       <h4>Terminals · {definition.placement === 'leads' ? 'place both leads' : 'place pin 1 first'}</h4>
       <table>
         <tbody>

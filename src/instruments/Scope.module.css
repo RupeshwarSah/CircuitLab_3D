@@ -107,7 +107,7 @@
   margin-top: 12px;
   color: #ffcf64;
 }
-.metrics + .metrics,
+.metrics[data-channel='B'],
 .cursor strong + strong {
   color: #5ce0fc;
 }

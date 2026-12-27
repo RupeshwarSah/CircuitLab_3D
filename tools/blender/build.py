@@ -93,6 +93,8 @@ def module(c):
     source = name in ("ac", "generator")
     width, depth = (9, 7) if source else (7, 6)
     tint = "#1F9076" if source else "#70549E" if name in ("opamp", "comparator") else "#195D83"
+    if name in ("timer", "dflip", "counter"):
+        tint = "#B44E23" if name == "timer" else "#117E7C"
     skin.block((c, 1.5, 0), (width, .72, depth), .38, .09, paint=tint)
     for x, _, _ in pins.values():
         pad = RED if x == 0 else INK if source else BRASS
@@ -128,7 +130,19 @@ def module(c):
             skin.stroke((c-.54, -.67), (c+.12, -.67), 3.51, .17, WHITE)
     else:
         # IEC gate marks &, >=1, =1.
-        if name == "and":
+        if name == "timer":
+            strokes = [[(x+.3, -.64), (x-.3, -.64), (x-.3, .1), (x+.3, .1),
+                        (x+.3, .91), (x-.3, .91)] for x in [-.96, 0, .96]]
+        elif name == "dflip":
+            strokes = [[(-.49, -.9), (.36, -.9), (.93, -.31), (.93, .38),
+                        (.36, .95), (-.49, .95), (-.49, -.9)],
+                       [(-1.14, -.37), (-.76, .02), (-1.14, .41)]]
+        elif name == "counter":
+            strokes = [[(-1.33, .03), (-.79, .03)], [(-1.08, -.42), (-1.04, -.42)],
+                       [(-1.08, .48), (-1.04, .48)],
+                       [(-.48, -.72), (.2, -.72), (.2, .03), (-.48, .03), (-.48, .84), (.2, .84)],
+                       [(.54, .84), (.54, -.72), (1.31, .84), (1.31, -.72)]]
+        elif name == "and":
             strokes = [[(1, .94), (-.57, -.51), (-.34, -.95), (.12, -.95), (.36, -.52),
                         (-.9, .28), (-.9, .68), (-.54, 1), (.02, 1), (.97, -.04)]]
         else:
@@ -229,7 +243,7 @@ for key in ["diode", "zener"]:
     build(key, [0, 3], diode)
 for key in ["npn", "pnp", "nmos"]:
     build(key, [0, 1, 2], transistor)
-for key in ["opamp", "comparator", "and", "or", "xor", "not"]:
+for key in ["opamp", "comparator", "and", "or", "xor", "not", "timer", "dflip", "counter"]:
     build(key, [0, 1] if key == "not" else [0, 1, 2], module)
 for key in ["ac", "generator"]:
     build(key, [0, 2], module, "instruments")

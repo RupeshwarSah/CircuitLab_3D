@@ -1,0 +1,40 @@
+{
+  "category": "Analog electronics",
+  "objective": "Relate an RC ramp to the switching thresholds of the astable timer.",
+  "theory": "The first rise from zero reaches ⅔ of 5 V after (R1 + R2) C ln 3 ≈ 2.20 ms. Then C1 cycles between 1.67 V and 3.33 V. Ignoring switch resistance, the period is (R1 + 2 R2) C ln 2 ≈ 2.08 ms.",
+  "instructions": "Probe T1 output on channel A and C1 on B. Show 10 ms. Compare switching times with the capacitor voltage. This oscillator has no stable DC state.",
+  "checks": [
+    {
+      "expected": 5,
+      "mode": "transient",
+      "seconds": 0.001,
+      "red": "A36",
+      "black": "I35",
+      "observed": 5
+    },
+    {
+      "expected": 0,
+      "mode": "transient",
+      "seconds": 0.0025,
+      "red": "A36",
+      "black": "I35",
+      "observed": 0
+    },
+    {
+      "expected": 5,
+      "mode": "transient",
+      "seconds": 0.0035,
+      "red": "A36",
+      "black": "I35",
+      "observed": 5
+    },
+    {
+      "expected": 0,
+      "mode": "transient",
+      "seconds": 0.0045,
+      "red": "A36",
+      "black": "I35",
+      "observed": 0
+    }
+  ]
+}

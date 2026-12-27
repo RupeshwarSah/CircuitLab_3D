@@ -1,0 +1,32 @@
+{
+  "category": "Digital electronics",
+  "objective": "Divide a clock frequency using the rising edges of a triangle wave.",
+  "theory": "A 1 kHz clock crosses 2.5 V on its rising slope at 0.25 ms, then once per millisecond. Toggling Q on each rising edge gives a 2 ms period and a 500 Hz output.",
+  "instructions": "Probe Q on A and FG1 on B. Show 5 ms. Compare the waveforms, then increase edges per toggle to 2 for a 250 Hz output.",
+  "checks": [
+    {
+      "expected": 5,
+      "mode": "transient",
+      "seconds": 0.0005,
+      "red": "J34",
+      "black": "I33",
+      "observed": 5
+    },
+    {
+      "expected": 0,
+      "mode": "transient",
+      "seconds": 0.0015,
+      "red": "J34",
+      "black": "I33",
+      "observed": 0
+    },
+    {
+      "expected": 5,
+      "mode": "transient",
+      "seconds": 0.0025,
+      "red": "J34",
+      "black": "I33",
+      "observed": 5
+    }
+  ]
+}

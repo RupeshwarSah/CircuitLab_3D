@@ -31,8 +31,8 @@ try {
     const { registry, models, defaults } = await import('/src/registry/index.ts')
     const components = models.map((model, i) => {
       const { pins } = registry[model]
-      const start = 10 + (i % 8) * 6
-      const y = i < 8 ? 'C' : 'H'
+      const start = 4 + (i % 10) * 6
+      const y = i < 10 ? 'C' : 'H'
       return {
         id: 'sample-' + model,
         model,
@@ -129,7 +129,7 @@ try {
   await writeFile(target + '/alignment.json', JSON.stringify(report, null, 2) + '\n')
   await button('Select').click()
   const socket = page.getByRole('combobox', { name: 'Socket', exact: true })
-  await socket.fill('C22')
+  await socket.fill(fixture.document.components.find((c) => c.model === 'potentiometer').pins.a)
   await socket.press('Enter')
   await button('Focus selection').click()
   await page.waitForTimeout(500)

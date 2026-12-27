@@ -1,6 +1,14 @@
 import { useEffect, useId, useRef } from 'react'
 import {
-  ChevronRight, CircuitBoard, FlaskConical, Gauge, Lightbulb, Omega, ToggleRight, X, type LucideIcon,
+  ChevronRight,
+  CircuitBoard,
+  FlaskConical,
+  Gauge,
+  Lightbulb,
+  Omega,
+  ToggleRight,
+  X,
+  type LucideIcon,
 } from 'lucide-react'
 import { experiments } from '../content'
 import type { ExperimentDefinition } from '../contracts'
@@ -15,11 +23,13 @@ const previews: Record<string, { icon: LucideIcon; text: string }> = {
 }
 
 interface PickerProps {
+  onGallery?: () => void
+  count?: number
   onStart: (experiment: ExperimentDefinition) => void
   onClose: () => void
 }
 
-export function ExperimentPicker({ onStart, onClose }: PickerProps) {
+export function ExperimentPicker({ onStart, onClose, onGallery, count }: PickerProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleId = useId()
 
@@ -52,6 +62,24 @@ export function ExperimentPicker({ onStart, onClose }: PickerProps) {
         </div>
         <p>Choose a starter circuit and follow the steps with your multimeter.</p>
         <div className={styles.options}>
+          {onGallery && (
+            <button
+              type="button"
+              className={styles.option}
+              onClick={onGallery}
+              aria-label="Browse project gallery"
+            >
+              <span className={styles.symbol}>
+                <FlaskConical size={21} />
+              </span>
+              <span className={styles.description}>
+                <strong>Project gallery</strong>
+                <span>Build filters, amplifiers, timers and digital circuits.</span>
+              </span>
+              <small>{count} labs</small>
+              <ChevronRight size={16} />
+            </button>
+          )}
           {experiments.map((experiment) => {
             const { id, title, steps } = experiment
             const preview = previews[id]
@@ -66,12 +94,16 @@ export function ExperimentPicker({ onStart, onClose }: PickerProps) {
                 aria-describedby={descriptionId}
                 onClick={() => onStart(experiment)}
               >
-                <span className={styles.symbol}><Icon size={21} /></span>
+                <span className={styles.symbol}>
+                  <Icon size={21} />
+                </span>
                 <span className={styles.description}>
                   <strong>{title}</strong>
                   <span id={descriptionId}>{preview?.text ?? steps[0]?.objective}</span>
                 </span>
-                <small>{steps.length} {steps.length === 1 ? 'step' : 'steps'}</small>
+                <small>
+                  {steps.length} {steps.length === 1 ? 'step' : 'steps'}
+                </small>
                 <ChevronRight size={16} />
               </button>
             )
