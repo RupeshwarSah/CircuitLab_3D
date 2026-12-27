@@ -52,7 +52,7 @@
 .toolbar label { flex: 1; position: relative; min-width: 0; }
 .toolbar label svg { position: absolute; left: 10px; color: var(--muted); }
 .toolbar label input { padding-left: 34px; width: 100%; }
-.body { display: grid; grid-template-columns: 36% 1fr; height: min(60dvh, 510px); }
+.body { display: grid; grid-template-columns: 36% 1fr; height: min(72dvh, 620px); }
 .body > * { overflow: auto; scrollbar-width: thin; scrollbar-color: #4b5662 transparent; overscroll-behavior: contain; }
 .body nav { padding: 8px; border-right: 1px solid var(--edge); background: #13171c; }
 .body nav button { width: 100%; padding: 9px 12px; margin-bottom: 3px; background: transparent; border-color: transparent; text-align: left; }
@@ -60,7 +60,7 @@
 .body nav small { display: block; font-weight: 400; margin-top: 3px; }
 .body nav svg { flex: none; color: var(--muted); }
 .body nav button[aria-pressed=true] { background: #1b3634; border-color: #427469; color: var(--accent); }
-.body section { display: flex; flex-direction: column; gap: 8px; padding: 22px; overflow-wrap: anywhere; }
+.body section { display: flex; flex-direction: column; gap: 8px; padding: 22px; overflow-wrap: anywhere; scroll-padding-bottom: 82px; }
 .body section > span { color: var(--accent); letter-spacing: .08em; text-transform: uppercase; font-size: 11px; font-weight: 600; }
 .body section ol { padding-left: 20px; margin: 0; color: var(--muted); }
 .body form { display: grid; gap: 10px; }
@@ -76,4 +76,14 @@
   .toolbar { flex-wrap: wrap; }
   .toolbar label { flex-basis: 100%; }
   .body section { padding: 14px; }
+}
+
+/* Keep placement and project actions reachable below long parameter tables. */
+.dialog footer {
+  position: sticky;
+  bottom: -1px;
+  background: #171b20;
+  border-top: 1px solid var(--edge);
+  padding-block: 10px;
+  box-shadow: 0 -8px 10px #171b20b0;
 }
