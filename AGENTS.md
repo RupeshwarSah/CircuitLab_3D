@@ -2,7 +2,7 @@
 
 ## Project
 
-An interactive browser-based 3D electronics laboratory using React, TypeScript, Three.js and basic DC circuit simulation.
+An interactive browser-based 3D electronics laboratory using React, TypeScript, Three.js and DC, transient and AC circuit simulation.
 
 ## Development Rules
 
@@ -17,11 +17,11 @@ An interactive browser-based 3D electronics laboratory using React, TypeScript, 
 - The main agent is responsible for planning, delegation and integration.
 - Use native subagents for parallel research, implementation, testing and reviews.
 - Use custom specialists whenever their expertise is relevant.
-- Target a team of 20 subagents across the development process.
+- Use five native workers at most, coordinated by the lead. Workers must not spawn agents. Route delegation through the lead.
 - Maximize parallel execution where tasks are independent.
 - Assign explicit file ownership to implementation agents.
 - Avoid multiple agents editing the same files concurrently.
-- Track assignments, actual agent IDs and verification results in docs/PROGRESS.md.
+- Track assignments, actual agent IDs and verification results in docs/PROGRESS_V2.md.
 
 ## Restrictions
 
