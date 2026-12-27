@@ -1,5 +1,7 @@
 # CircuitLab 3D progress
 
+See [V2 implementation and verification](PROGRESS_V2.md) for the current feature branch. The entries below are historical.
+
 ## 2026-12-26 — V2 planning, awaiting approval
 
 The lead `/root` created the first local commit on `main`,

@@ -1,104 +1,51 @@
-# CircuitLab 3D V1
+# CircuitLab 3D
 
-CircuitLab 3D is a browser-based electronics workbench for building, measuring and
-troubleshooting steady-state DC circuits.
+Build and measure circuits on an interactive 830-socket breadboard. The app runs locally in a desktop browser with WebGL 2. With WebGL disabled the socket picker and electrical tools remain available.
 
-![LED starter circuit with a live voltmeter reading](docs/workbench.png)
+## Start
 
-## What's included
-
-| Area | V1 capabilities |
-| --- | --- |
-| Workbench | One 830-socket breadboard, split power rails, connected-strip highlights and placement previews |
-| Components | Adjustable resistors, red LEDs, ideal DC batteries with editable voltage, SPST switches and colored jumper wires |
-| Instrument | Digital multimeter with movable probes, automatic unit scaling, signed DC voltage and current, and resistance |
-| Guided experiments | Breadboard basics, resistor networks, voltage divider, switched current and LED troubleshooting |
-| Projects | Local saves, draft recovery, validated JSON import and export |
-
-React 19, strict TypeScript and Vite power the interface. Zustand manages editor state.
-Three.js, React Three Fiber and Drei render seven Blender models alongside procedural
-sockets and wires. A separate TypeScript solver handles electrical analysis. Projects use
-IndexedDB through `idb` and Zod validation.
-
-## Run locally
-
-Use Node.js 24, npm and a desktop browser with hardware-accelerated WebGL 2.
-From the project root, run the following commands on a fresh checkout.
+Use Node.js 24. Run `npm ci` once after cloning, then start Vite.
 
 ```sh
-npm ci
-npm run dev
+npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Open the URL printed by Vite, normally http://localhost:5173. Models and fonts are
-bundled locally. Running the app requires no backend or Blender installation.
+Open [CircuitLab 3D](http://127.0.0.1:5173/). Look for **Add Component**, **Project gallery** and **Oscilloscope**. On a narrow screen, open the Parts and Instruments drawers. Use the same browser profile, host and port to access local saves. Export JSON before switching origins or clearing browser data.
 
-Run `npm run build` and `npm run preview` for a production preview. Serve `dist/` at
-the site root. Projects belong to one browser profile and origin, including its port.
-Export JSON before changing browsers, switching ports or clearing site data.
+## First measurements
 
-## Use the workbench
+1. Open **Projects → New circuit** for a blank board. Search **Function generator**, choose it and click A12 or type A12 in the socket picker. Its return lands on A14.
+2. Open **Oscilloscope** from the toolbar or click the 3D scope in Select mode. In Channel A choose FG1 under **Across component**. The default 1 kHz sine has a 1 ms period. Use **Off** to disconnect.
+3. Close the scope, select FG1, change frequency or waveform and click **Apply parameters**. Amplitude is peak voltage. Duty is a fraction for square and pulse waves. The DC meter reads the offset.
+4. For a guided measurement, open **Project gallery → RC charging**. Click a prediction to connect the suggested probes. At 100 ms a 100 µF capacitor charging through 1 kΩ reaches about 3.16 V on a 5 V step.
 
-The **LED starter** opens with two lit LEDs. Click the switch to open it. The meter
-drops from +2.130 V to 0 V. Undo to restore the circuit. Use **Live readings** to
-inspect a component without toggling it.
+The [26 gallery projects](projects/) include network theorems, filters, resonance, rectifiers, amplifiers, a 555 oscillator and binary adders. Each opens an editable copy. Deselect the part to see its project guide. **Experiments** also offers five step-by-step V1 lessons.
 
-- Open the project name and choose **New circuit**. Pick a part, then click a socket
-  or type its ID in **Socket** and press Enter. Choose both endpoints for a wire or
-  battery, positive lead first for a battery.
-- At each numbered position, A–E and F–J are separate strips. Each rail splits after
-  25 holes. A socket accepts one pin or wire end. Probes can touch occupied sockets.
-- Select a part to change its value, move, rotate or remove it. Use **Set bend** to
-  route a wire. Crossings and bends make no electrical connection.
-- Open **Experiments** for guided starters, hints and live checks. **Save** creates
-  or updates a named project. The project menu supports opening, renaming, deleting,
-  importing and exporting. Resume a newer draft on reload.
+## Workbench
 
-| Input | Action |
-| --- | --- |
-| Left click, tap or Enter | Select or place |
-| Arrow keys with board focused | Navigate sockets |
-| Right drag, middle drag, wheel | Orbit, pan, zoom toward pointer |
-| T, F | Top view, fit board |
-| W, R | Wire tool, rotate 90° |
-| Escape | Cancel unfinished placement |
-| Delete or Backspace | Remove selection |
-| Ctrl/Cmd + Z, Ctrl/Cmd + Shift + Z | Undo, redo |
-| Ctrl/Cmd + S, ? | Save, open guide |
+- Right-drag to orbit horizontally or tilt. Left-drag also orbits in Select mode. Middle-drag pans. Scroll zooms. Use **Views** for front, side, rear, perspective or top. **Fit board** resets the view and **Focus selection** centers the selected part.
+- Click to place the first pin. Press R to rotate, W for wire, Esc to cancel, Delete to remove, T for top and F for fit. Use arrow keys and Enter on the focused board. Connect supply leads and jumpers in two clicks.
+- Columns A–E and F–J form separate five-hole strips. Each long rail splits in the middle. Wires connect at sockets only. Turn a part along a strip and its pins can be electrically shorted.
+- Choose **Save** for browser storage. **Projects** includes Open, Save as, JSON import/export and **Insert subcircuit**. Insert a saved project at a column offset as independent, editable components and wires. Occupied sockets and offsets that change internal rail connectivity are rejected. Undo removes the copy as a group. Shared strips still connect.
 
-### Measure a voltage divider
+## Parts and analysis
 
-1. On an empty board place default 1 kΩ resistors at **A10** and **B14**.
-   Their other pins land at A14 and B18.
-2. Connect a 5 V battery from **C10** to **C22**. Wire **D18** to **D22**.
-3. In voltage mode place red at **E14** and black at **E22**. Expect **+2.500 V**.
-   Swap the leads to reverse the sign.
-4. Select the first resistor, choose DC current and **Insert in series**. Expect
-   **+2.500 mA**. Clear the meter to remove the temporary connection.
+The [support matrix](docs/CATALOGUE.md) lists the 23 electrical models, pinouts, ranges and fidelity. The library includes RLC parts, trimmers, switches, supplies, generators, LEDs, rectifier and Zener diodes, NPN, PNP, NMOS, op-amp, comparator, 555 astable, four logic gates, D flip-flop and counter. Part numbers are search aliases for educational models.
 
-## Simulation and limits
+- The multimeter reads DC voltage, series current and resistance of isolated resistor, trimmer and switch networks. Clear it to remove temporary connections.
+- The two-channel scope samples simulated voltages or branch currents. Set time and vertical divisions, trigger channel, slope and level. Read extrema, RMS, period and the cursor. The logic analyzer thresholds the same sampled voltages. Reopening a trace starts from the component initial conditions.
+- **AC sweep** applies unit excitation at the chosen source in a linear network. Use the logarithmic cursor for gain and phase. The −3 dB marker is relative to the first frequency.
+- The [solver](docs/SOLVER_V2.md) uses modified nodal analysis and fixed-step backward Euler. Reduce the time scale to resolve narrow pulses. Nonlinear AC, adaptive timing, arbitrary SPICE decks, additional boards, transformers and seven-segment displays are unsupported. Large solves run synchronously. Physical clearance is approximate. ICs have reduced pinouts and implicit supplies.
 
-- Modified nodal analysis solves DC networks, including bridges and multiple supplies.
-  Each isolated circuit has its own reference. The solver flags shorted or conflicting
-  supplies and withholds undefined readings. Ideal wires and closed switches merge
-  nodes, so individual currents through them are unavailable.
-- Current mode inserts a temporary 0 V source. For manual measurement, open a branch
-  and bridge the gap with the probes. Resistance mode uses a 1 mA test current.
-  Disconnect batteries and LEDs first. OL means an open path.
-- The default LED has a 2 V threshold, 10 Ω forward resistance and 1 GΩ off resistance.
-  Above 20 mA the lab warns of overload. V1 omits thermal damage, reverse breakdown,
-  AC analysis, transients and digital logic.
-- Camera movement is bounded around the bench. Software rendering can be slow.
-  Without WebGL 2, the socket picker and meter remain available.
-- Saves include the circuit and lesson progress. Camera, probes and undo history are
-  temporary. Readings are recalculated on load.
+## Custom components
 
-## Verification
+Choose **Add Component → Create variant** on a supported part. Name it, set valid defaults, and on V2 modules choose pin labels and a compatible reusable GLB. The electrical roles stay fixed. A name or mesh cannot introduce new behavior. Variants are stored in this browser. Project JSON retains placed electrical values and wiring. Instrument connections, undo history and gallery instructions are temporary.
 
-The V1 checkpoint passed strict TypeScript, ESLint, the production build and validation
-of all seven GLBs. All 236 Vitest tests, 42 Chromium and Firefox workflows and four
-visual checks passed. The three hardware performance checks also passed. See the
-[verification log](docs/PROGRESS.md) for timing variation and hardware details.
+For NMOS, **Import a SPICE model card** accepts one numeric line such as `.MODEL MyFET NMOS (LEVEL=1 VTO=2 KP=0.001)`. Review the mapped values before saving. This [level-one parameter mapping](https://studies.ac.upc.es/FIB/DBVLSI/SPICE/spice_overview.html) assumes W/L = 1. Use plain SI numbers or scientific notation. Expressions, suffixes, additional fields, includes and programs are rejected.
+
+## Development
+
+See [V2 progress and evidence](docs/PROGRESS_V2.md), [adding a model](docs/CATALOGUE.md#extending-the-library), [Blender generation](docs/ASSETS_V2.md) and [adding a project](projects/README.md). The V1 checkpoint remains at `v1.0.0`.
 
 ```sh
 npm run typecheck
@@ -109,23 +56,6 @@ npm run build
 npm run browsers:install
 npm run test:e2e
 npm run test:visual
-npm run test:performance
 ```
 
-Install Playwright browsers once. Run browser suites sequentially. They use port 5174
-by default. Set `PLAYWRIGHT_BASE_URL` to test a running production preview.
-
-## Rebuild the models
-
-Asset authors need Blender 5.0.1 and the Playwright Chromium installation.
-The Python scripts write intermediate files to `.cache/assets/raw/`. Optimization
-publishes the models and manifest in `public/models/`.
-
-```sh
-blender --background --factory-startup --python-exit-code 1 --python assets/blender/build.py
-npm run assets:optimize
-npm run assets:check
-npm run assets:compare
-```
-
-See the [V1 architecture](docs/PLAN.md) and [shared contracts](src/contracts.ts).
+Install Playwright browsers once. Run browser suites sequentially. They start Vite on port 5174 by default. Set `PLAYWRIGHT_BASE_URL` to target a running preview. Use `npm run test:performance` separately on a hardware-accelerated host.

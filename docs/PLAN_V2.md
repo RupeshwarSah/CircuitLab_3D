@@ -1,5 +1,7 @@
 # CircuitLab 3D V2 implementation plan
 
+This is the historical proposal. See [implementation status](PROGRESS_V2.md) for the five-worker upgrade and measured results.
+
 **Status — proposal for approval.** The working baseline is [V1](PLAN.md) at local
 tag `v1.0.0`, commit `a6693fcf4bfd585fcfb8524825d69a74893adca6`. The development
 branch is `feature/advanced-electronics-lab`. [Progress](PROGRESS.md) distinguishes
