@@ -245,4 +245,4 @@ For code changes, fork the repository, work on a branch and open a focused pull 
 
 ## License
 
-A project license has yet to be selected. Third-party dependencies retain their own licenses.
+CircuitLab 3D is released under the [MIT License](LICENSE). Third-party dependencies retain their own licenses.
