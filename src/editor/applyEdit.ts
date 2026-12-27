@@ -31,29 +31,49 @@ function propose(document: CircuitDocument, command: EditorCommand): CircuitDocu
 
 function sameElectricalPart(a: Component, b: Component): boolean {
   switch (a.kind) {
+    case 'device':
+      return b.kind === 'device' && JSON.stringify(a) === JSON.stringify(b)
     case 'battery':
-      return b.kind === 'battery' && a.voltageVolts === b.voltageVolts
-        && a.pins.positive === b.pins.positive && a.pins.negative === b.pins.negative
+      return (
+        b.kind === 'battery' &&
+        a.voltageVolts === b.voltageVolts &&
+        a.pins.positive === b.pins.positive &&
+        a.pins.negative === b.pins.negative
+      )
     case 'led':
-      return b.kind === 'led' && a.forwardVoltageVolts === b.forwardVoltageVolts
-        && a.pins.anode === b.pins.anode && a.pins.cathode === b.pins.cathode
+      return (
+        b.kind === 'led' &&
+        a.forwardVoltageVolts === b.forwardVoltageVolts &&
+        a.pins.anode === b.pins.anode &&
+        a.pins.cathode === b.pins.cathode
+      )
     case 'switch':
-      return b.kind === 'switch' && a.closed === b.closed
-        && a.pins.a === b.pins.a && a.pins.b === b.pins.b
+      return b.kind === 'switch' && a.closed === b.closed && a.pins.a === b.pins.a && a.pins.b === b.pins.b
     case 'resistor':
-      return b.kind === 'resistor' && a.resistanceOhms === b.resistanceOhms
-        && a.pins.a === b.pins.a && a.pins.b === b.pins.b
+      return (
+        b.kind === 'resistor' &&
+        a.resistanceOhms === b.resistanceOhms &&
+        a.pins.a === b.pins.a &&
+        a.pins.b === b.pins.b
+      )
   }
 }
 
 function sameRouting(a: Wire, b: Wire): boolean {
-  return a.color === b.color && a.bends.length === b.bends.length && a.bends.every((point, i) => {
-    const other = b.bends[i]
-    return point.xMm === other?.xMm && point.yMm === other.yMm && point.heightMm === other.heightMm
-  })
+  return (
+    a.color === b.color &&
+    a.bends.length === b.bends.length &&
+    a.bends.every((point, i) => {
+      const other = b.bends[i]
+      return point.xMm === other?.xMm && point.yMm === other.yMm && point.heightMm === other.heightMm
+    })
+  )
 }
 
-function classify(document: CircuitDocument, command: EditorCommand): 'electrical' | 'visual' | 'unchanged' {
+function classify(
+  document: CircuitDocument,
+  command: EditorCommand,
+): 'electrical' | 'visual' | 'unchanged' {
   if (command.kind === 'putWire') {
     const wire = command.wire
     const old = document.wires.find(({ id }) => id === wire.id)

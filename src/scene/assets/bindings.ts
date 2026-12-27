@@ -4,7 +4,7 @@ import {
 import type { Component } from '../../model/circuit'
 import type { MeterState } from '../../sim/meter/contracts'
 
-export type AssetKind = Component['kind'] | 'probe' | 'multimeter' | 'workbench'
+export type AssetKind = Exclude<Component['kind'], 'device'> | 'probe' | 'multimeter' | 'workbench'
 
 export interface AssetProps {
   kind: AssetKind
@@ -81,7 +81,9 @@ function paintBands(mesh: Mesh, ohms: number) {
   color.needsUpdate = true
 }
 
-function setMaterial(material: MeshStandardMaterial, props: AssetProps) {
+type Appearance = Partial<AssetProps>
+
+function setMaterial(material: MeshStandardMaterial, props: Appearance) {
   switch (material.name) {
     case 'led_lens':
     case 'led_glow':
@@ -104,7 +106,7 @@ function setMaterial(material: MeshStandardMaterial, props: AssetProps) {
 
 /** A clone owns its transforms. Only live materials and band colors need
  * private buffers. Everything else stays shared with the cached GLB. */
-export function instantiate(source: Group, props: AssetProps, imported: boolean) {
+export function instantiate(source: Group, props: Appearance, imported: boolean) {
   const model = imported ? source.clone() : source
   if (imported) model.scale.multiplyScalar(1000)
   const owned = new Set<{ dispose(): void }>()

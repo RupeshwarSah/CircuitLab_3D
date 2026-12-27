@@ -1,0 +1,26 @@
+{
+  "category": "Signals and systems",
+  "objective": "Locate the −3 dB corner of a first-order filter.",
+  "theory": "fc = 1/(2π × 1 kΩ × 1 µF) = 159.15 Hz. H = 1/(1 + j f/fc), giving −45° at cutoff.",
+  "instructions": "Sweep AC1 and measure across C1. Check that gain falls at high frequencies.",
+  "checks": [
+    {
+      "expected": -3.0103,
+      "mode": "ac",
+      "hz": 159.15494,
+      "phase": -45,
+      "red": "I34",
+      "black": "I35",
+      "observed": -3.0103
+    },
+    {
+      "expected": -20.0432,
+      "mode": "ac",
+      "hz": 1591.5494,
+      "phase": -84.2894,
+      "red": "I34",
+      "black": "I35",
+      "observed": -20.043214
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "category": "Analog electronics",
+  "objective": "Switch output polarity at a voltage threshold.",
+  "theory": "2 V − 3 V = −1 V. The high differential gain saturates at −12 V.",
+  "instructions": "Measure the output, then set V1 to 4 V to drive it to the positive rail.",
+  "checks": [
+    {
+      "expected": -12,
+      "mode": "dc",
+      "red": "A32",
+      "black": "I15",
+      "observed": -12.0
+    }
+  ]
+}

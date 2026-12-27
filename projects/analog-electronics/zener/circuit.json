@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "zener",
+  "name": "Zener voltage regulation",
+  "updatedAtIso": "2026-12-27T00:00:00Z",
+  "document": {
+    "schemaVersion": 1,
+    "boardLayoutId": "bb830",
+    "components": [
+      {
+        "id": "V1",
+        "rotationDeg": 0,
+        "pins": {
+          "positive": "A14",
+          "negative": "A15"
+        },
+        "kind": "battery",
+        "voltageVolts": 10
+      },
+      {
+        "id": "R1",
+        "rotationDeg": 0,
+        "pins": {
+          "a": "C23",
+          "b": "C27"
+        },
+        "kind": "resistor",
+        "resistanceOhms": 1000
+      },
+      {
+        "id": "ZD1",
+        "rotationDeg": 0,
+        "pins": {
+          "a": "H34",
+          "b": "H37"
+        },
+        "kind": "device",
+        "model": "zener",
+        "params": {
+          "forwardVoltage": 0.7,
+          "breakdown": 5.1
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "W1",
+        "start": "B14",
+        "end": "A23",
+        "bends": [],
+        "color": "#f15d57"
+      },
+      {
+        "id": "W2",
+        "start": "B15",
+        "end": "J34",
+        "bends": [],
+        "color": "#5196f8"
+      },
+      {
+        "id": "W3",
+        "start": "A27",
+        "end": "J37",
+        "bends": [],
+        "color": "#fcbb47"
+      }
+    ]
+  },
+  "experiment": null
+}

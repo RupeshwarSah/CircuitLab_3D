@@ -1,0 +1,15 @@
+{
+  "category": "Basic electronics",
+  "objective": "Divide a supply in a known ratio.",
+  "theory": "Vout = 9 × 1/(2 + 1) = 3 V. The series current is 3 mA.",
+  "instructions": "Read the voltage across R2. Replace R1 with 1 kΩ and repeat.",
+  "checks": [
+    {
+      "expected": 3,
+      "mode": "dc",
+      "red": "B34",
+      "black": "B38",
+      "observed": 3.0
+    }
+  ]
+}

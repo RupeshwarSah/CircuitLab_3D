@@ -366,3 +366,5 @@
   .left { left: 0; width: var(--rail); }
   .right { right: 0; width: var(--dock); }
 }
+.header .scope {color:var(--accent); background:#16302d;border-color:#26564d;padding-inline:10px}
+@media(width<960px){.header .scope{padding-inline:0}}

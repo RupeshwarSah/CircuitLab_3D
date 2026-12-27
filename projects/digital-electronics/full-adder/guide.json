@@ -1,0 +1,22 @@
+{
+  "category": "Digital electronics",
+  "objective": "Cascade half adders and combine the carry terms.",
+  "theory": "S = A XOR B XOR Cin. Cout = AB OR (Cin AND (A XOR B)). Three high inputs give binary 11.",
+  "instructions": "Measure U3 sum and U5 carry. Set VC to 0 V and verify the sum drops while carry stays high.",
+  "checks": [
+    {
+      "expected": 5,
+      "mode": "dc",
+      "red": "A38",
+      "black": "B17",
+      "observed": 5.0
+    },
+    {
+      "expected": 5,
+      "mode": "dc",
+      "red": "A48",
+      "black": "B17",
+      "observed": 5.0
+    }
+  ]
+}

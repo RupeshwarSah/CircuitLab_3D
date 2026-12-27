@@ -1,3 +1,4 @@
+import { registry } from '../registry'
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   Box,
@@ -6,6 +7,7 @@ import {
   ChevronRight,
   CircleAlert,
   CornerDownRight,
+  Focus,
   Maximize,
   Minus,
   MousePointer2,
@@ -20,6 +22,7 @@ import { HolePicker, adjacentHole } from '../accessibility'
 import { findPart, preview, type Lab, type LabState } from '../lab/state'
 import type { CameraCommand } from '../scene/workbench'
 import styles from '../App.module.css'
+import cameraStyles from '../scene/workbench/Camera.module.css'
 
 const Viewport = lazy(() => import('../scene/Viewport').then((m) => ({ default: m.Viewport })))
 
@@ -44,6 +47,12 @@ function guidance(state: LabState) {
       return 'Place the ' + state.probe + ' probe on a socket'
     case 'bend':
       return 'Choose a socket to route the wire above'
+    case 'device': {
+      const model = state.preset?.model ?? (moving && 'model' in moving ? moving.model : null)
+      return model
+        ? 'Place ' + registry[model].name + ' · ' + registry[model].pins[0]!.label + ' first · R to rotate'
+        : ''
+    }
     case 'led':
       return 'Choose the anode (+) socket · R to rotate'
     case 'resistor':
@@ -117,7 +126,7 @@ export function Stage({ lab, state }: { lab: Lab; state: LabState }) {
   const canRotate =
     tool === 'select' || tool === 'move'
       ? selected && 'kind' in selected
-      : ['battery', 'resistor', 'switch', 'led'].includes(tool)
+      : ['battery', 'resistor', 'switch', 'led', 'device'].includes(tool)
 
   useEffect(() => {
     if (!notice) return
@@ -215,11 +224,40 @@ export function Stage({ lab, state }: { lab: Lab; state: LabState }) {
         />
         <ToolButton icon={Trash2} label="Remove selection" action={lab.remove} disabled={!selection} />
       </div>
-      <div className={styles.views}>
-        <button className={styles.viewName} onClick={() => action('top')} title="Top view (T)">
-          <Box size={16} /> Top view
+      <div className={styles.views} role="toolbar" aria-label="Camera views">
+        <select
+          aria-label="Camera preset"
+          className={cameraStyles.preset}
+          value=""
+          onChange={(event) => {
+            action(event.target.value as CameraCommand['type'])
+            event.target.blur()
+          }}
+        >
+          <option value="" disabled>
+            Views
+          </option>
+          <option value="perspective">Perspective</option>
+          <option value="front">Front</option>
+          <option value="side">Side</option>
+          <option value="rear">Rear</option>
+          <option value="top">Top</option>
+        </select>
+        <button
+          aria-label="Top view"
+          className={styles.viewName}
+          onClick={() => action('top')}
+          title="Top view (T)"
+        >
+          <Box size={16} /> <span className={cameraStyles.label}>Top view</span>
         </button>
         <i />
+        <ToolButton
+          icon={Focus}
+          label="Focus selection"
+          disabled={!selected}
+          action={() => action('focus')}
+        />
         <ToolButton icon={Maximize} label="Fit board" hint="Fit board (F)" action={() => action('fit')} />
       </div>
       <div className={styles.zoom}>
@@ -289,7 +327,8 @@ export function Help({ onClose }: { onClose: () => void }) {
       </p>
       <h3>Controls</h3>
       <p>
-        Right drag to orbit, middle drag to pan, scroll to zoom. Focus the board and use arrow keys and
+        Drag with Select or right-drag with any tool to orbit. Middle-drag to pan, scroll to zoom, and use
+        Views for preset angles. Use Focus selection for a close-up. Focus the board and use arrow keys and
         Enter, or type a socket like B12 in the picker.
       </p>
       <div className={styles.keys}>

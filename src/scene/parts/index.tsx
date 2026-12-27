@@ -8,6 +8,9 @@ import { findPart } from '../../lab/state'
 import { ledBrightness } from '../../sim/led'
 import { Asset, BatchedParts } from '../assets'
 import { anchors } from '../assets/bindings'
+import { DeviceAsset } from '../assets/DeviceAsset'
+import { SupplyDisplay } from './Bench'
+import { registry } from '../../registry'
 import { Cable } from '../wiring'
 import { MeterDisplay } from '../../instruments/MeterDisplay'
 
@@ -56,6 +59,10 @@ function Glow({ intensity }: { intensity: number }) {
   )
 }
 
+export function batteryPosition(index: number): Point {
+  return [33 + (index % 2) * 57, -8, -29 - Math.floor(index / 2) * 50]
+}
+
 export const PartModel = memo(function PartModel({
   part,
   index,
@@ -74,12 +81,13 @@ export const PartModel = memo(function PartModel({
   const yaw = (-part.rotationDeg * Math.PI) / 180
   const style = { selected, preview, invalid }
   if (part.kind === 'battery') {
-    const pos: Point = [33 + (index % 2) * 57, -8, -29 - Math.floor(index / 2) * 50]
+    const pos = batteryPosition(index)
     const turn = yaw + 0.12
     return (
       <group userData={{ part: part.id }}>
         <group position={pos} rotation={[0, turn, 0]}>
-          <Asset kind="battery" {...style} />
+          <DeviceAsset model="battery" {...style} />
+          {!preview && <SupplyDisplay voltage={part.voltageVolts} current={current} />}
         </group>
         {(['positive', 'negative'] as const).map((role, i) => {
           const pin = offset(pos, anchors.battery['pin_' + role]!, turn)
@@ -101,6 +109,15 @@ export const PartModel = memo(function PartModel({
             />
           )
         })}
+      </group>
+    )
+  }
+  if (part.kind === 'device') {
+    const anchor = part.pins[registry[part.model].pins[0]!.key]!
+    const model = part.asset ?? part.model
+    return (
+      <group position={point(anchor)} rotation={[0, yaw, 0]} userData={{ part: part.id }}>
+        <DeviceAsset key={model} model={model} wiper={part.params.position} {...style} />
       </group>
     )
   }
@@ -190,7 +207,7 @@ export const Components = memo(function Components({
     <>
       <BatchedParts parts={analysis.document.components} selected={selected} />
       {analysis.document.components
-        .filter((p) => p.kind === 'battery' || p.kind === 'led')
+        .filter((p) => p.kind === 'battery' || p.kind === 'led' || p.kind === 'device')
         .map((part) => (
           <PartModel
             key={part.id}

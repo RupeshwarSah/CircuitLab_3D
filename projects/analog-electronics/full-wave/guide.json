@@ -1,0 +1,24 @@
+{
+  "category": "Analog electronics",
+  "objective": "Rectify both half cycles with a diode bridge.",
+  "theory": "Two conducting diodes drop 1.4 V plus 4 Ω in series. Vpeak ≈ 8.6 × 1000/1004 = 8.566 V. The output repeats at 2 kHz.",
+  "instructions": "Connect both scope leads across R1. Compare the two positive peaks each millisecond.",
+  "checks": [
+    {
+      "expected": 8.5657,
+      "mode": "transient",
+      "seconds": 0.00025,
+      "red": "I45",
+      "black": "I49",
+      "observed": 8.565737
+    },
+    {
+      "expected": 8.5657,
+      "mode": "transient",
+      "seconds": 0.00075,
+      "red": "I45",
+      "black": "I49",
+      "observed": 8.565737
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import type { DeviceModel } from '../registry/contracts'
 import type { BoardLayoutId, HoleId } from './board'
 
 export type ComponentId = string
@@ -9,7 +10,7 @@ type LedPin = 'anode' | 'cathode'
 
 export interface PinRef {
   readonly componentId: ComponentId
-  readonly pin: BatteryPin | Terminal | LedPin
+  readonly pin: string
 }
 
 interface Placement<Kind extends string, Pin extends string> {
@@ -20,7 +21,16 @@ interface Placement<Kind extends string, Pin extends string> {
   readonly pins: Readonly<Record<Pin, HoleId>>
 }
 
+export type Device = Placement<'device', string> & {
+  readonly model: DeviceModel
+  readonly params: Readonly<Record<string, number>>
+  readonly variant?: string | undefined
+  readonly labels?: Readonly<Record<string, string>> | undefined
+  readonly asset?: DeviceModel | undefined
+}
+
 export type Component =
+  | Device
   | (Placement<'battery', BatteryPin> & { readonly voltageVolts: number })
   | (Placement<'resistor', Terminal> & { readonly resistanceOhms: number })
   | (Placement<'switch', Terminal> & { readonly closed: boolean })

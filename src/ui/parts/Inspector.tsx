@@ -1,3 +1,5 @@
+import { registry, type Preset } from '../../registry'
+import { Parameters, readParams } from './Parameters'
 import { useState } from 'react'
 import { Check, Move, RotateCw, SlidersHorizontal, Trash2, TriangleAlert } from 'lucide-react'
 import { library, type PartKind } from './library'
@@ -6,6 +8,7 @@ import { Thumbnail } from './Thumbnail'
 import styles from './Parts.module.css'
 
 export interface PartSelection {
+  device?: Preset | undefined
   kind: PartKind
   id: string
   holes?: readonly string[]
@@ -18,6 +21,7 @@ export interface PartSelection {
 }
 
 export interface InspectorProps {
+  onParams?: (params: Record<string, number>) => void
   selection: PartSelection | null
   counts?: Partial<Record<PartKind, number>> | undefined
   onValue: (value: number) => void
@@ -28,7 +32,7 @@ export interface InspectorProps {
   onDelete: () => void
 }
 
-const resistanceUnits = { 'Ω': 1, 'kΩ': 1e3, 'MΩ': 1e6 }
+const resistanceUnits = { Ω: 1, kΩ: 1e3, MΩ: 1e6 }
 type ResistanceUnit = keyof typeof resistanceUnits
 
 interface ValueEditorProps {
@@ -55,29 +59,47 @@ function ValueEditor({ kind, value, onValue }: ValueEditorProps) {
   }
 
   return (
-    <form className={styles.editor} onSubmit={event => {
-      event.preventDefault()
-      if (valid) apply(amount)
-    }}>
+    <form
+      className={styles.editor}
+      onSubmit={(event) => {
+        event.preventDefault()
+        if (valid) apply(amount)
+      }}
+    >
       <div className={styles.inputRow}>
         <label>
           {label}
-          <input aria-label={label} type="number" step="any" value={draft} aria-invalid={!valid}
-            onChange={event => setDraft(event.target.value)} />
+          <input
+            aria-label={label}
+            type="number"
+            step="any"
+            value={draft}
+            aria-invalid={!valid}
+            onChange={(event) => setDraft(event.target.value)}
+          />
         </label>
         {resistor ? (
-          <select aria-label="Resistance unit" value={unit}
-            onChange={event => setUnit(event.target.value as ResistanceUnit)}>
-            {Object.keys(resistanceUnits).map(name => <option key={name}>{name}</option>)}
+          <select
+            aria-label="Resistance unit"
+            value={unit}
+            onChange={(event) => setUnit(event.target.value as ResistanceUnit)}
+          >
+            {Object.keys(resistanceUnits).map((name) => (
+              <option key={name}>{name}</option>
+            ))}
           </select>
-        ) : <span>V</span>}
+        ) : (
+          <span>V</span>
+        )}
         <button type="submit" aria-label="Apply value" title="Apply value" disabled={!valid}>
           <Check size={15} />
         </button>
       </div>
-      {!valid && <p role="alert">{resistor ? 'Enter a resistance greater than zero.' : 'Enter a voltage.'}</p>}
+      {!valid && (
+        <p role="alert">{resistor ? 'Enter a resistance greater than zero.' : 'Enter a voltage.'}</p>
+      )}
       <div className={styles.presets}>
-        {presets.map(preset => (
+        {presets.map((preset) => (
           <button type="button" key={preset} aria-pressed={preset === value} onClick={() => apply(preset)}>
             {resistor ? (preset >= 1000 ? preset / 1000 + ' kΩ' : preset + ' Ω') : preset + ' V'}
           </button>
@@ -90,20 +112,36 @@ function ValueEditor({ kind, value, onValue }: ValueEditorProps) {
 function reading(value: number | null | undefined, unit: string) {
   if (value == null || !Number.isFinite(value)) return '—'
   const magnitude = Math.abs(value)
-  const [factor, prefix] = magnitude === 0 || magnitude >= 1 ? [1, '']
-    : magnitude >= 1e-3 ? [1e3, 'm']
-    : magnitude >= 1e-6 ? [1e6, 'µ'] : [1e9, 'n']
+  const [factor, prefix] =
+    magnitude === 0 || magnitude >= 1
+      ? [1, '']
+      : magnitude >= 1e-3
+        ? [1e3, 'm']
+        : magnitude >= 1e-6
+          ? [1e6, 'µ']
+          : [1e9, 'n']
   return Number((value * factor).toPrecision(4)) + ' ' + prefix + unit
 }
 
 function Summary({ counts }: Pick<InspectorProps, 'counts'>) {
-  const parts = (counts?.battery ?? 0) + (counts?.resistor ?? 0) + (counts?.led ?? 0) + (counts?.switch ?? 0)
+  const parts =
+    (counts?.device ?? 0) +
+    (counts?.battery ?? 0) +
+    (counts?.resistor ?? 0) +
+    (counts?.led ?? 0) +
+    (counts?.switch ?? 0)
   return (
     <>
       {counts && (
         <dl className={styles.metrics}>
-          <div><dt>Components</dt><dd>{parts}</dd></div>
-          <div><dt>Wires</dt><dd>{counts.wire ?? 0}</dd></div>
+          <div>
+            <dt>Components</dt>
+            <dd>{parts}</dd>
+          </div>
+          <div>
+            <dt>Wires</dt>
+            <dd>{counts.wire ?? 0}</dd>
+          </div>
         </dl>
       )}
       <p>Select a component to edit its properties and view electrical readings.</p>
@@ -111,40 +149,105 @@ function Summary({ counts }: Pick<InspectorProps, 'counts'>) {
   )
 }
 
-function Selected({ selection, onValue, onToggle, onWireColor, onRotate, onMove, onDelete }:
-  InspectorProps & { selection: PartSelection }) {
-  const { kind, color, id, holes, value, closed, voltage, current, diagnostic } = selection
+function Selected({
+  selection,
+  onParams,
+  onValue,
+  onToggle,
+  onWireColor,
+  onRotate,
+  onMove,
+  onDelete,
+}: InspectorProps & { selection: PartSelection }) {
+  const { device, kind, color, id, holes, value, closed, voltage, current, diagnostic } = selection
   const canRotate = kind !== 'wire' && kind !== 'battery'
   return (
     <>
       <div className={styles.selected}>
-        <Thumbnail kind={kind} color={color} />
+        {!device && <Thumbnail kind={kind} color={color} />}
         <div>
-          <strong>{library[kind].name}</strong>
-          {holes?.length ? <small>{holes.join(' → ')}</small> : null}
+          <strong>
+            {device
+              ? (device.variant ?? registry[device.model].name)
+              : kind !== 'device' && library[kind].name}
+          </strong>
+          {holes?.length ? (
+            <small>
+              {device
+                ? registry[device.model].pins
+                    .map(({ key, label }, i) => (device.labels?.[key] ?? label) + ' ' + holes[i])
+                    .join(' · ')
+                : holes.join(' → ')}
+            </small>
+          ) : null}
         </div>
         <span title={id}>{id}</span>
       </div>
+      {device && onParams && (
+        <form
+          className={styles.editor}
+          key={id + JSON.stringify(device.params)}
+          onSubmit={(event) => {
+            event.preventDefault()
+            onParams(readParams(new FormData(event.currentTarget), device.model))
+          }}
+        >
+          <Parameters preset={device} />
+          <button type="submit" className={styles.apply}>
+            Apply parameters
+          </button>
+        </form>
+      )}
       {(kind === 'resistor' || kind === 'battery') && value != null && (
         <ValueEditor key={id + ':' + value} kind={kind} value={value} onValue={onValue} />
       )}
       {kind === 'switch' && (
-        <button className={styles.toggle} type="button" aria-label="Toggle switch" aria-pressed={closed}
-          onClick={onToggle}>{closed ? 'Closed' : 'Open'}<span /></button>
+        <button
+          className={styles.toggle}
+          type="button"
+          aria-label="Toggle switch"
+          aria-pressed={closed}
+          onClick={onToggle}
+        >
+          {closed ? 'Closed' : 'Open'}
+          <span />
+        </button>
       )}
       {kind === 'led' && <p>Red LED · {value ?? 2} V · Anode → Cathode</p>}
       {kind === 'wire' && <Swatches color={color ?? ''} onChange={onWireColor} />}
       {kind !== 'wire' && (
         <dl className={styles.metrics}>
-          <div><dt>Voltage</dt><dd>{reading(voltage, 'V')}</dd></div>
-          <div><dt>Current</dt><dd>{reading(current, 'A')}</dd></div>
+          <div>
+            <dt>{device ? 'Pins 1–2 · DC' : 'Voltage'}</dt>
+            <dd>{reading(voltage, 'V')}</dd>
+          </div>
+          <div>
+            <dt>Current</dt>
+            <dd>{reading(current, 'A')}</dd>
+          </div>
         </dl>
       )}
-      {diagnostic && <p role="alert"><TriangleAlert size={14} />{diagnostic}</p>}
+      {diagnostic && (
+        <p role="alert">
+          <TriangleAlert size={14} />
+          {diagnostic}
+        </p>
+      )}
       <div className={styles.actions}>
-        <button type="button" onClick={onMove}><Move size={14} />Move</button>
-        {canRotate && <button type="button" onClick={onRotate}><RotateCw size={14} />Rotate</button>}
-        <button type="button" onClick={onDelete}><Trash2 size={14} />Delete</button>
+        <button type="button" onClick={onMove}>
+          <Move size={14} />
+          Move
+        </button>
+        {canRotate && (
+          <button type="button" onClick={onRotate}>
+            <RotateCw size={14} />
+            Rotate
+          </button>
+        )}
+        <button type="button" onClick={onDelete}>
+          <Trash2 size={14} />
+          Delete
+        </button>
       </div>
     </>
   )
@@ -153,10 +256,15 @@ function Selected({ selection, onValue, onToggle, onWireColor, onRotate, onMove,
 export function Inspector(props: InspectorProps) {
   return (
     <section className={styles.inspector} aria-label="Inspector">
-      <h2><SlidersHorizontal size={16} />Inspector</h2>
-      {props.selection
-        ? <Selected {...props} selection={props.selection} />
-        : <Summary counts={props.counts} />}
+      <h2>
+        <SlidersHorizontal size={16} />
+        Inspector
+      </h2>
+      {props.selection ? (
+        <Selected {...props} selection={props.selection} />
+      ) : (
+        <Summary counts={props.counts} />
+      )}
     </section>
   )
 }

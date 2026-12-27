@@ -1,3 +1,5 @@
+import { insertCircuit } from '../editor/insert'
+import { registry, type Preset } from '../registry'
 import { createStore } from 'zustand/vanilla'
 import type {
   CircuitDocument,
@@ -19,6 +21,9 @@ export type PartKind = Component['kind'] | 'wire'
 export type Tool = PlacementInput['tool'] | 'select' | 'series' | 'probe' | 'bend'
 type Probe = 'red' | 'black'
 interface State {
+  scopeOpen: boolean
+  scopeProbes: readonly (string | null)[]
+  preset: Preset | null
   history: History
   analysis: Analysis
   progress: ExperimentProgress | null
@@ -34,7 +39,9 @@ interface State {
 }
 
 export function holes(part: Part) {
-  return 'kind' in part ? Object.values(part.pins) : [part.start, part.end]
+  if (!('kind' in part)) return [part.start, part.end]
+  const pins: Readonly<Record<string, string>> = part.pins
+  return registry[part.kind === 'device' ? part.model : part.kind].pins.map((pin) => pins[pin.key]!)
 }
 
 export function findPart(document: CircuitDocument, id: string | null) {
@@ -46,13 +53,12 @@ export function findPart(document: CircuitDocument, id: string | null) {
 }
 
 export function pinFor(part: Component, hole?: string | null): PinRef {
-  const keys = Object.keys(part.pins) as PinRef['pin'][]
+  const keys = registry[part.kind === 'device' ? part.model : part.kind].pins.map((pin) => pin.key)
   const index = hole ? holes(part).indexOf(hole) : 0
   return { componentId: part.id, pin: keys[Math.max(0, index)]! }
 }
 
-const prefixes = { battery: 'V', resistor: 'R', led: 'D', switch: 'S', wire: 'W' }
-const idle = { tool: 'select', anchor: null, probe: null, rotation: 0 } as const
+const idle = { preset: null, tool: 'select', anchor: null, probe: null, rotation: 0 } as const
 const emptyMeter = (mode: MeterState['mode']): MeterState => ({
   mode,
   connection: 'probes',
@@ -71,9 +77,19 @@ export function preview(state: State, hole: string | null) {
   } = state
   if (!hole || tool === 'select' || tool === 'series' || tool === 'probe' || tool === 'bend') return null
   let seq = 1
-  const prefix = tool === 'move' ? '' : prefixes[tool]
+  const prefix =
+    tool === 'move'
+      ? ''
+      : tool === 'wire'
+        ? 'W'
+        : tool === 'device'
+          ? state.preset
+            ? registry[state.preset.model].prefix
+            : 'U'
+          : registry[tool].prefix
   while (findPart(document, prefix + seq)) seq++
   return placement({
+    preset: state.preset,
     document,
     tool,
     hole,
@@ -92,6 +108,8 @@ function startup(document: CircuitDocument, previous?: Analysis): State {
       : emptyMeter('voltage')
   return {
     ...idle,
+    scopeProbes: [null, null, null, null],
+    scopeOpen: false,
     history: createHistory(document),
     analysis: analyze(document, meter, previous),
     progress: null,
@@ -176,6 +194,19 @@ export function createLab(initial: CircuitDocument = demo) {
   function pick(kind: PartKind | 'select') {
     set({ ...idle, tool: kind, notice: null, selection: null })
   }
+  function pickDevice(preset: Preset) {
+    const { model } = preset
+    const tool =
+      model === 'battery' || model === 'switch' || model === 'resistor' || model === 'led'
+        ? model
+        : 'device'
+    set({ ...idle, tool, preset, notice: null, selection: null })
+  }
+  function params(params: Record<string, number>) {
+    const part = selected()
+    if (part && 'kind' in part && part.kind === 'device')
+      edit({ kind: 'putComponent', component: { ...part, params } })
+  }
   function move() {
     const part = selected()
     if (part) set({ ...idle, tool: 'move', rotation: 'kind' in part ? part.rotationDeg : 0 })
@@ -188,6 +219,7 @@ export function createLab(initial: CircuitDocument = demo) {
     const state = get()
     if (
       state.tool === 'move' ||
+      state.tool === 'device' ||
       state.tool === 'resistor' ||
       state.tool === 'led' ||
       state.tool === 'switch' ||
@@ -308,7 +340,15 @@ export function createLab(initial: CircuitDocument = demo) {
     replace,
     cancel,
     edit,
+    insertProject: (source: CircuitDocument, columns: number) => {
+      const { history } = get()
+      const document = insertCircuit(history.document, source, columns)
+      transition(commit(history, { status: 'accepted', document, electrical: true }), null)
+    },
     pick,
+    pickDevice,
+    params,
+    openScope: () => set({ scopeOpen: true }),
     move,
     remove,
     rotate,

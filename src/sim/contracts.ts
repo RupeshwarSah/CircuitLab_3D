@@ -1,5 +1,5 @@
 import type { BoardLayout, HoleId } from '../model/board'
-import type { CircuitDocument, ComponentId, PinRef } from '../model/circuit'
+import type { CircuitDocument, Component, ComponentId, PinRef } from '../model/circuit'
 
 /** Fresh for each electrical revision, including changes to a temporary series connection. */
 export type SolveId = number
@@ -11,6 +11,7 @@ export type Branch = {
   readonly from: NetId
   readonly to: NetId
 } & (
+  | Pick<Extract<Component, { kind: 'device' }>, 'kind' | 'model' | 'params' | 'pins'>
   | { readonly kind: 'resistor'; readonly resistanceOhms: number }
   | { readonly kind: 'battery'; readonly voltageVolts: number }
   | { readonly kind: 'led'; readonly forwardVoltageVolts: number }
@@ -36,7 +37,10 @@ export interface SimulationDiagnostic {
 
 /** Positive current follows branch orientation. Positive power is absorbed. */
 export interface BranchReadings {
-  /** Null marks an indeterminate value, as with redundant ideal sources. */
+  /**
+   * Positive entering A, collector, drain or driver output for V2 devices.
+   * Null marks an indeterminate value, as with redundant ideal sources.
+   */
   readonly currentAmps: number | null
   readonly powerWatts: number | null
 }

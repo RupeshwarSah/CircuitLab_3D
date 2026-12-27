@@ -1,0 +1,36 @@
+{
+  "category": "Digital electronics",
+  "objective": "Compare AND, OR, XOR and NOT at binary input levels.",
+  "theory": "With both inputs high, AND and OR are high. XOR and NOT A are low. For inputs 00, 01, 10, 11 the AND column is 0001, OR is 0111, XOR is 0110 and NOT A is 1100.",
+  "instructions": "Use 0 V and 5 V on VA and VB. Measure U1 XOR, U2 AND, U3 OR and U4 NOT against the common return.",
+  "checks": [
+    {
+      "expected": 0,
+      "mode": "dc",
+      "red": "A26",
+      "black": "I11",
+      "observed": 0.0
+    },
+    {
+      "expected": 5,
+      "mode": "dc",
+      "red": "J26",
+      "black": "I11",
+      "observed": 5.0
+    },
+    {
+      "expected": 5,
+      "mode": "dc",
+      "red": "A38",
+      "black": "I11",
+      "observed": 5.0
+    },
+    {
+      "expected": 0,
+      "mode": "dc",
+      "red": "J37",
+      "black": "I11",
+      "observed": 0.0
+    }
+  ]
+}

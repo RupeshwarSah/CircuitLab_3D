@@ -1,0 +1,22 @@
+{
+  "category": "Network theory",
+  "objective": "Find a bridge null using equal resistance ratios.",
+  "theory": "Each midpoint is 2.5 V. Differential voltage is 2.5 − 2.5 = 0 V.",
+  "instructions": "Measure between midpoints, then change R4 to 1 kΩ. The null shifts to +0.833 V.",
+  "checks": [
+    {
+      "expected": 0,
+      "mode": "dc",
+      "red": "B34",
+      "black": "I34",
+      "observed": 0.0
+    },
+    {
+      "expected": 2.5,
+      "mode": "dc",
+      "red": "B34",
+      "black": "I38",
+      "observed": 2.5
+    }
+  ]
+}

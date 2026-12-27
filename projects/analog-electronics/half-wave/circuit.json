@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "half-wave",
+  "name": "Half-wave rectifier",
+  "updatedAtIso": "2026-12-27T00:00:00Z",
+  "document": {
+    "schemaVersion": 1,
+    "boardLayoutId": "bb830",
+    "components": [
+      {
+        "id": "AC1",
+        "rotationDeg": 0,
+        "pins": {
+          "a": "C14",
+          "b": "C16"
+        },
+        "kind": "device",
+        "model": "ac",
+        "params": {
+          "amplitude": 10,
+          "frequency": 1000,
+          "offset": 0
+        }
+      },
+      {
+        "id": "D1",
+        "rotationDeg": 0,
+        "pins": {
+          "a": "C26",
+          "b": "C29"
+        },
+        "kind": "device",
+        "model": "diode",
+        "params": {
+          "forwardVoltage": 0.7
+        }
+      },
+      {
+        "id": "R1",
+        "rotationDeg": 0,
+        "pins": {
+          "a": "H36",
+          "b": "H40"
+        },
+        "kind": "resistor",
+        "resistanceOhms": 1000
+      }
+    ],
+    "wires": [
+      {
+        "id": "W1",
+        "start": "A14",
+        "end": "A26",
+        "bends": [],
+        "color": "#f15d57"
+      },
+      {
+        "id": "W2",
+        "start": "A16",
+        "end": "J40",
+        "bends": [],
+        "color": "#5196f8"
+      },
+      {
+        "id": "W3",
+        "start": "A29",
+        "end": "J36",
+        "bends": [],
+        "color": "#fcbb47"
+      }
+    ]
+  },
+  "experiment": null
+}

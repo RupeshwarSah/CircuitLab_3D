@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "low-pass",
+  "name": "RC low-pass filter",
+  "updatedAtIso": "2026-12-27T00:00:00Z",
+  "document": {
+    "schemaVersion": 1,
+    "boardLayoutId": "bb830",
+    "components": [
+      {
+        "id": "AC1",
+        "rotationDeg": 0,
+        "pins": {
+          "a": "C14",
+          "b": "C16"
+        },
+        "kind": "device",
+        "model": "ac",
+        "params": {
+          "amplitude": 1,
+          "frequency": 1000,
+          "offset": 0
+        }
+      },
+      {
+        "id": "R1",
+        "rotationDeg": 0,
+        "pins": {
+          "a": "H23",
+          "b": "H27"
+        },
+        "kind": "resistor",
+        "resistanceOhms": 1000
+      },
+      {
+        "id": "C1",
+        "rotationDeg": 0,
+        "pins": {
+          "a": "H34",
+          "b": "H35"
+        },
+        "kind": "device",
+        "model": "capacitor",
+        "params": {
+          "capacitance": 0.000001,
+          "initialVoltage": 0
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "W1",
+        "start": "A14",
+        "end": "J23",
+        "bends": [],
+        "color": "#f15d57"
+      },
+      {
+        "id": "W2",
+        "start": "A16",
+        "end": "J35",
+        "bends": [],
+        "color": "#5196f8"
+      },
+      {
+        "id": "W3",
+        "start": "J27",
+        "end": "J34",
+        "bends": [],
+        "color": "#fcbb47"
+      }
+    ]
+  },
+  "experiment": null
+}

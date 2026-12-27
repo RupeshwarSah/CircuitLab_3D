@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "id": "resonance",
+  "name": "RLC resonance",
+  "updatedAtIso": "2026-12-27T00:00:00Z",
+  "document": {
+    "schemaVersion": 1,
+    "boardLayoutId": "bb830",
+    "components": [
+      {
+        "id": "AC1",
+        "rotationDeg": 0,
+        "pins": {
+          "a": "C14",
+          "b": "C16"
+        },
+        "kind": "device",
+        "model": "ac",
+        "params": {
+          "amplitude": 1,
+          "frequency": 1000,
+          "offset": 0
+        }
+      },
+      {
+        "id": "L1",
+        "rotationDeg": 0,
+        "pins": {
+          "a": "C25",
+          "b": "C27"
+        },
+        "kind": "device",
+        "model": "inductor",
+        "params": {
+          "inductance": 0.01,
+          "initialCurrent": 0
+        }
+      },
+      {
+        "id": "C1",
+        "rotationDeg": 0,
+        "pins": {
+          "a": "H32",
+          "b": "H33"
+        },
+        "kind": "device",
+        "model": "capacitor",
+        "params": {
+          "capacitance": 0.000001,
+          "initialVoltage": 0
+        }
+      },
+      {
+        "id": "R1",
+        "rotationDeg": 0,
+        "pins": {
+          "a": "H42",
+          "b": "H46"
+        },
+        "kind": "resistor",
+        "resistanceOhms": 100
+      }
+    ],
+    "wires": [
+      {
+        "id": "W1",
+        "start": "A14",
+        "end": "A25",
+        "bends": [],
+        "color": "#f15d57"
+      },
+      {
+        "id": "W2",
+        "start": "A16",
+        "end": "J46",
+        "bends": [],
+        "color": "#5196f8"
+      },
+      {
+        "id": "W3",
+        "start": "A27",
+        "end": "J32",
+        "bends": [],
+        "color": "#49ce85"
+      },
+      {
+        "id": "W4",
+        "start": "J33",
+        "end": "J42",
+        "bends": [],
+        "color": "#fcbb47"
+      }
+    ]
+  },
+  "experiment": null
+}

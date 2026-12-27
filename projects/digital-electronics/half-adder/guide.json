@@ -1,0 +1,22 @@
+{
+  "category": "Digital electronics",
+  "objective": "Add two single-bit inputs.",
+  "theory": "Sum = A XOR B and carry = A AND B. 1 + 1 = binary 10.",
+  "instructions": "Measure U1 sum then U2 carry relative to ground. Try all 0 V and 5 V input pairs.",
+  "checks": [
+    {
+      "expected": 0,
+      "mode": "dc",
+      "red": "A26",
+      "black": "I11",
+      "observed": 0.0
+    },
+    {
+      "expected": 5,
+      "mode": "dc",
+      "red": "J26",
+      "black": "I11",
+      "observed": 5.0
+    }
+  ]
+}

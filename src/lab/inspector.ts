@@ -27,6 +27,7 @@ export function inspect(state: LabState): PartSelection | null {
   return {
     id,
     kind: part.kind,
+    ...(part.kind === 'device' ? { device: part } : {}),
     holes: pins,
     voltage,
     diagnostic,
@@ -45,6 +46,7 @@ export function inspect(state: LabState): PartSelection | null {
 
 export function counts({ analysis: { document } }: LabState) {
   const kinds: Record<PartKind, number> = {
+    device: 0,
     resistor: 0,
     battery: 0,
     switch: 0,

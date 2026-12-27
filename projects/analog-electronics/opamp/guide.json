@@ -1,0 +1,15 @@
+{
+  "category": "Analog electronics",
+  "objective": "Set closed-loop gain by negative feedback.",
+  "theory": "Gain ≈ 1 + R2/R1 = 3. With finite open-loop gain of 100000 the 2 V input produces about 5.9998 V.",
+  "instructions": "Measure the output relative to supply negative. Raise the input and check clipping near the 12 V rail.",
+  "checks": [
+    {
+      "expected": 5.99982,
+      "mode": "dc",
+      "red": "I35",
+      "black": "I27",
+      "observed": 5.999819
+    }
+  ]
+}

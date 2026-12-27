@@ -1,4 +1,4 @@
-import type { PinRef } from '../../model/circuit'
+import { registry } from '../../registry'
 import type { Branch, BuildNetlist, NetId, Netlist } from '../contracts'
 
 const liftedPin = '@pin'
@@ -26,10 +26,16 @@ class Connections {
   }
 }
 
+function terminals(branch: Branch) {
+  return branch.kind === 'device' ? Object.values(branch.pins) : [branch.from, branch.to]
+}
+
 /** A branch connects its endpoint nets into one island without shorting them. */
 function partition(branches: Branch[]): Netlist['circuits'] {
   const islands = new Connections()
-  for (const { from, to } of branches) islands.join(from, to)
+  for (const branch of branches) {
+    for (const net of terminals(branch)) islands.join(branch.from, net)
+  }
 
   const groups = new Map<NetId, Branch[]>()
   branches.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
@@ -41,8 +47,9 @@ function partition(branches: Branch[]): Netlist['circuits'] {
   }
 
   return Array.from(groups, ([id, group]) => ({
-    referenceNetId: group.find(branch => branch.kind === 'battery')?.to ?? id,
-    nets: [...new Set(group.flatMap(branch => [branch.from, branch.to]))].sort(),
+    referenceNetId: group.find(branch => branch.kind === 'battery')?.to
+      ?? group.find(branch => branch.kind === 'device' && ['generator', 'ac'].includes(branch.model))?.to ?? id,
+    nets: [...new Set(group.flatMap(terminals))].sort(),
     branches: group,
   }))
 }
@@ -67,13 +74,23 @@ export const buildNetlist: BuildNetlist = (document, board, series) => {
   for (const component of document.components) {
     const { kind, id, pins } = component
     // Lift the target pin without moving the socket or any other contacts on its strip.
-    const pin = (role: PinRef['pin'], hole: string): string => {
+    const pin = (role: string, hole: string): string => {
       if (insertion?.componentId !== id || insertion.pin !== role) return hole
       branches.push(meterSource(hole, liftedPin))
       return liftedPin
     }
 
     switch (kind) {
+      case 'device': {
+        const lifted = Object.fromEntries(Object.entries(pins).map(([name, hole]) => [name, pin(name, hole)]))
+        const { model, params } = component
+        // Preserve current orientation even if a file reorders the pin keys.
+        const order = registry[model].pins
+        const from = lifted[order[0]!.key]!
+        const to = lifted.e ?? lifted.s ?? lifted.b ?? lifted[order[1]!.key]!
+        branches.push({ kind, id, model, params, pins: lifted, from, to })
+        break
+      }
       case 'battery':
         branches.push({
           kind, id, from: pin('positive', pins.positive), to: pin('negative', pins.negative),
@@ -108,8 +125,11 @@ export const buildNetlist: BuildNetlist = (document, board, series) => {
       Object.hasOwn(netByHole, series.red) && Object.hasOwn(netByHole, series.black)) {
     branches.push(meterSource(series.red, series.black))
   }
-  const circuits = partition(branches.map(branch => ({
-    ...branch, from: contacts.find(branch.from), to: contacts.find(branch.to),
-  })))
+  const circuits = partition(branches.map(branch => {
+    const endpoints = { from: contacts.find(branch.from), to: contacts.find(branch.to) }
+    if (branch.kind !== 'device') return { ...branch, ...endpoints }
+    const pins = Object.fromEntries(Object.entries(branch.pins).map(([key, hole]) => [key, contacts.find(hole)]))
+    return { ...branch, ...endpoints, pins }
+  }))
   return { netByHole, circuits }
 }

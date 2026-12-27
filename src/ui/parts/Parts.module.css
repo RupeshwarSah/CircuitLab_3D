@@ -66,21 +66,21 @@
 .search:focus-within { outline: 2px solid var(--accent); }
 .search input:focus-visible { outline: 0; }
 
-.tray { display: grid; gap: 8px; }
 .tray p { padding: 10px 0; }
 
 .tray .part {
   display: grid;
-  grid-template-columns: 56px 1fr 16px;
+  grid-template-columns: 39px minmax(0, 1fr) 14px;
   gap: 7px;
-  min-height: clamp(58px, 8.2vh, 72px);
+  min-height: 50px;
   padding: 5px 8px 5px 5px;
   text-align: left;
   border: 1px solid #30363e;
   border-radius: 8px;
   background: linear-gradient(115deg, #242a32, #1e242b);
   box-shadow: inset 0 1px 0 #ffffff04;
-  font-size: 13px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
   font-weight: 550;
 }
 
@@ -240,3 +240,58 @@
 .metrics div + div { border-left: 1px solid var(--edge); }
 .metrics dt { font-size: 11px; color: var(--muted); }
 .metrics dd { margin: 2px 0 0; font: 550 13px/1.35 ui-monospace, monospace; }
+
+.tools, .params {
+  display: grid;
+  gap: 7px;
+}
+
+.tools button, .inspector .apply {
+  border-radius: 7px;
+  min-height: 34px;
+  gap: 6px;
+  border: 1px solid #427469;
+  background: #1b3634;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tools button:hover, .inspector .apply:hover {
+  background: #204643;
+}
+
+.tools button + button {
+  background: #222930;
+  color: #ebf1f9;
+  border-color: var(--edge);
+}
+
+.tray {
+  display: grid;
+  max-height: max(236px, calc(100dvh - 438px));
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #4b5662 transparent;
+  overscroll-behavior: contain;
+  gap: 5px;
+  padding: 3px;
+  margin: -3px;
+}
+
+.part > svg:first-child { width: 39px; height: 35px; }
+.params label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  justify-content: space-between;
+}
+
+.params label :is(input,select) {
+  background: #101419;
+  border: 1px solid #3a424b;
+  padding: 6px;
+  border-radius: 5px;
+  width: 44%;
+  min-width: 0;
+}

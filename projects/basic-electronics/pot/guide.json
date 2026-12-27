@@ -1,0 +1,15 @@
+{
+  "category": "Basic electronics",
+  "objective": "Explore the unloaded wiper voltage.",
+  "theory": "The wiper sits one quarter of the way from +5 V to ground. Vout = 5(1 − 0.25) = 3.75 V.",
+  "instructions": "Change the position from A to 0.75 and measure the wiper again.",
+  "checks": [
+    {
+      "expected": 3.75,
+      "mode": "dc",
+      "red": "J31",
+      "black": "I32",
+      "observed": 3.75
+    }
+  ]
+}

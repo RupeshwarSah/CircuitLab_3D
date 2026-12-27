@@ -1,0 +1,15 @@
+{
+  "category": "Network theory",
+  "objective": "Separate the contributions of two independent supplies.",
+  "theory": "With three equal resistors the node voltage is (6 + 3 + 0)/3 = 3 V. Contributions are 2 V and 1 V.",
+  "instructions": "Set one supply at a time to 0 V and measure across R3. Add both readings.",
+  "checks": [
+    {
+      "expected": 3,
+      "mode": "dc",
+      "red": "I35",
+      "black": "I39",
+      "observed": 3.0
+    }
+  ]
+}

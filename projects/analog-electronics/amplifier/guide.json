@@ -1,0 +1,24 @@
+{
+  "category": "Analog electronics",
+  "objective": "Explore inversion in a common-emitter stage.",
+  "theory": "With β = 100, RC = 1 kΩ and RB = 100 kΩ, gain ≈ −100 × 1000 / 100500 = −0.995. A 100 mV sine swings around 3.706 V at the collector.",
+  "instructions": "Probe Q1 collector to ground for 3 ms. Compare with FG1 output and check the inverted phase.",
+  "checks": [
+    {
+      "expected": 3.60697,
+      "mode": "transient",
+      "seconds": 0.00025,
+      "red": "B36",
+      "black": "B38",
+      "observed": 3.606965
+    },
+    {
+      "expected": 3.80597,
+      "mode": "transient",
+      "seconds": 0.00075,
+      "red": "B36",
+      "black": "B38",
+      "observed": 3.80597
+    }
+  ]
+}

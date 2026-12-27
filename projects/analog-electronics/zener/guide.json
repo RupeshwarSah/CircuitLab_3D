@@ -1,0 +1,15 @@
+{
+  "category": "Analog electronics",
+  "objective": "Measure the departure from an ideal voltage clamp.",
+  "theory": "I = (10 − 5.1)/1005 ≈ 4.876 mA. The 5 Ω dynamic resistance raises Vout to 5.124 V.",
+  "instructions": "Measure cathode to anode. Adjust the supply between 7 V and 10 V.",
+  "checks": [
+    {
+      "expected": 5.12438,
+      "mode": "dc",
+      "red": "I37",
+      "black": "I34",
+      "observed": 5.124378
+    }
+  ]
+}

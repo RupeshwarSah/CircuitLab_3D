@@ -1,3 +1,4 @@
+import { registry } from '../registry'
 import { ChevronRight, Activity } from 'lucide-react'
 import type { Component } from '../contracts'
 import { branchCurrent, type Analysis } from '../lab/analysis'
@@ -6,6 +7,8 @@ import styles from '../App.module.css'
 
 function label(part: Component) {
   switch (part.kind) {
+    case 'device':
+      return part.variant ?? registry[part.model].name
     case 'battery':
       return part.voltageVolts + ' V battery'
     case 'switch':

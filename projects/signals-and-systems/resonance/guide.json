@@ -1,0 +1,17 @@
+{
+  "category": "Signals and systems",
+  "objective": "Locate series resonance using the resistor voltage.",
+  "theory": "f₀ = 1/(2π√LC) = 1591.55 Hz for 10 mH and 1 µF. Reactive impedances cancel, giving unity gain.",
+  "instructions": "Sweep AC1 and measure R1. Find the peak and phase zero crossing.",
+  "checks": [
+    {
+      "expected": 0,
+      "mode": "ac",
+      "hz": 1591.54943,
+      "phase": 0,
+      "red": "I42",
+      "black": "I46",
+      "observed": 0.0
+    }
+  ]
+}

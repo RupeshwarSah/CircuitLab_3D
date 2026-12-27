@@ -1,3 +1,4 @@
+import { operatingPoint } from '../advanced'
 import type { CircuitResult, Netlist, SolveCircuit } from '../contracts'
 import { solveLinear } from '../linear'
 
@@ -11,6 +12,7 @@ export function ledBrightness(currentAmps: number | null | undefined): number {
 }
 
 function solveIsland(island: Netlist['circuits'][number]): CircuitResult {
+  if (island.branches.some(b => b.kind === 'device')) return operatingPoint(island)
   const leds = island.branches.filter(branch => branch.kind === 'led')
   if (!leds.length) return solveLinear(island)
 

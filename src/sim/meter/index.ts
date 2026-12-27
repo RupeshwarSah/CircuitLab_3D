@@ -1,3 +1,4 @@
+import { compile } from '../advanced/engine'
 import type { NetId, Netlist, SeriesConnection, SimulationResult } from '../contracts'
 import { solveLinear } from '../linear'
 import type { Measure, Measurement, MeterState } from './contracts'
@@ -66,6 +67,9 @@ function resistance(
     if (island?.branches.some(branch => branch.kind === 'battery')) {
       return invalid(snapshot, 'Disconnect the battery before measuring resistance.')
     }
+    if (island?.branches.some(branch => branch.kind === 'device' && branch.model !== 'potentiometer')) {
+      return invalid(snapshot, 'Resistance mode requires an isolated resistor, potentiometer or switch network.')
+    }
     if (island?.branches.some(branch => branch.kind === 'led')) {
       return invalid(snapshot, 'Disconnect the LED to measure the resistor network.')
     }
@@ -74,6 +78,14 @@ function resistance(
   if (!redIsland || redIsland !== blackIsland) return { ...snapshot, status: 'open' }
 
   // The test source returns current from black to red through the instrument.
+  if (redIsland.branches.some(b => b.kind === 'device')) {
+    try {
+      const solution = compile(redIsland, 'dc')({ mode: 'dc', test: { red, black, amps: testAmps } })
+      return reading(snapshot, (solution.voltage(red) - solution.voltage(black)) / testAmps)
+    } catch {
+      return invalid(snapshot, 'Unable to solve the resistance test circuit.')
+    }
+  }
   const trial = solveLinear(redIsland, undefined, { from: black, to: red, currentAmps: testAmps })
   const voltages = trial.readings?.voltageVolts
   const redVolts = voltages?.[red]

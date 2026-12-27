@@ -1,0 +1,24 @@
+{
+  "category": "Signals and systems",
+  "objective": "Measure the period and peak-to-peak voltage.",
+  "theory": "T = 1/f = 1 ms. A 1 V peak sine spans 2 V.",
+  "instructions": "Probe R1 for 5 ms and count cycles. Change the generator to 2 kHz, then compare periods.",
+  "checks": [
+    {
+      "expected": 1,
+      "mode": "transient",
+      "seconds": 0.00025,
+      "red": "I32",
+      "black": "I36",
+      "observed": 1.0
+    },
+    {
+      "expected": -1,
+      "mode": "transient",
+      "seconds": 0.00075,
+      "red": "I32",
+      "black": "I36",
+      "observed": -1.0
+    }
+  ]
+}

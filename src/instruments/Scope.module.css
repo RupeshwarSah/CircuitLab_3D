@@ -1,0 +1,134 @@
+.window {
+  color: var(--text);
+  background: #161c22;
+  border: 1px solid #3a464f;
+  border-radius: 16px;
+  padding: 22px;
+  width: min(1100px, 97vw);
+  box-shadow: 0 20px 80px #0009;
+}
+.window::backdrop {
+  background: #060a11b0;
+  backdrop-filter: blur(4px);
+}
+.window :is(header, nav, fieldset div),
+.axis,
+.metrics,
+.cursor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.window header {
+  color: var(--accent);
+  font-size: 17px;
+}
+.window header button {
+  margin-left: auto;
+}
+.window button,
+.window select,
+.window input:not([type='range']) {
+  background: #222a33;
+  border: 1px solid #36414d;
+  color: var(--text);
+  padding: 7px;
+  border-radius: 6px;
+  font: inherit;
+  min-width: 0;
+  cursor: pointer;
+}
+.window button:hover,
+.window button[aria-pressed='true'] {
+  color: #47e2be;
+  background: #153530;
+  border-color: #337767;
+}
+.window nav {
+  margin: 14px 0 20px;
+}
+.window main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 24px;
+}
+.window footer,
+.window label,
+.axis,
+.window p {
+  color: var(--muted);
+  font-size: 12px;
+}
+.window footer {
+  margin-top: 14px;
+}
+.window fieldset {
+  margin: 0 0 10px;
+  border: 1px solid #36414d;
+  border-radius: 9px;
+  padding: 10px 14px;
+  min-width: 0;
+}
+.window legend {
+  color: var(--accent);
+  font-weight: 600;
+}
+.window :is(label, select, input) {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+.window label {
+  display: grid;
+  gap: 4px;
+}
+.window fieldset div {
+  margin: 5px 0;
+}
+.plot {
+  display: block;
+  width: 100%;
+  background: #081419;
+  border: 1px solid #375054;
+  border-radius: 7px;
+  cursor: crosshair;
+}
+.axis {
+  justify-content: space-between;
+  margin: 6px 0;
+}
+.metrics,
+.cursor {
+  gap: 14px;
+  flex-wrap: wrap;
+  font:
+    12px 'JetBrains Mono Variable',
+    monospace;
+  margin-top: 12px;
+  color: #ffcf64;
+}
+.metrics + .metrics,
+.cursor strong + strong {
+  color: #5ce0fc;
+}
+.cursor {
+  color: var(--text);
+}
+.window [role='status'] {
+  color: #ffac80;
+  margin-top: 9px;
+}
+@media (max-width: 800px) {
+  .window main {
+    grid-template-columns: 1fr;
+  }
+  .axis {
+    font-size: 9px;
+  }
+  .window {
+    padding: 12px;
+  }
+  .window nav {
+    gap: 3px;
+  }
+}

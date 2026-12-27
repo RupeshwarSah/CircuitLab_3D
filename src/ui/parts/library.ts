@@ -42,4 +42,4 @@ export const library = {
     keywords: 'cable connector',
     tip: 'Choose two sockets to connect. Crossing wires stay separate.',
   },
-} satisfies Record<PartKind, { name: string; detail: string; keywords: string; tip: string }>
+} satisfies Record<Exclude<PartKind, 'device'>, { name: string; detail: string; keywords: string; tip: string }>

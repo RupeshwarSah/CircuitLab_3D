@@ -1,0 +1,16 @@
+{
+  "category": "Analog electronics",
+  "objective": "Relate the falling inductor voltage to rising current.",
+  "theory": "τ = L/R = 0.1 H / 100 Ω = 1 ms. VL = 5 exp(−t/τ). Final current is 50 mA.",
+  "instructions": "Probe L1 for 5 ms. Read the voltage at 1 ms.",
+  "checks": [
+    {
+      "expected": 1.8394,
+      "mode": "transient",
+      "seconds": 0.001,
+      "red": "I34",
+      "black": "I36",
+      "observed": 1.840317
+    }
+  ]
+}

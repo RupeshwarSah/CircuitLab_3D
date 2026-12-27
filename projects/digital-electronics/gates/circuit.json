@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "id": "gates",
+  "name": "Logic gate truth tables",
+  "updatedAtIso": "2026-12-27T00:00:00Z",
+  "document": {
+    "schemaVersion": 1,
+    "boardLayoutId": "bb830",
+    "components": [
+      {
+        "id": "VA",
+        "rotationDeg": 0,
+        "pins": {
+          "positive": "A10",
+          "negative": "A11"
+        },
+        "kind": "battery",
+        "voltageVolts": 5
+      },
+      {
+        "id": "VB",
+        "rotationDeg": 0,
+        "pins": {
+          "positive": "H10",
+          "negative": "H11"
+        },
+        "kind": "battery",
+        "voltageVolts": 5
+      },
+      {
+        "id": "U1",
+        "rotationDeg": 0,
+        "pins": {
+          "a": "C24",
+          "b": "C25",
+          "out": "C26"
+        },
+        "kind": "device",
+        "model": "xor",
+        "params": {
+          "high": 5
+        }
+      },
+      {
+        "id": "U2",
+        "rotationDeg": 0,
+        "pins": {
+          "a": "H24",
+          "b": "H25",
+          "out": "H26"
+        },
+        "kind": "device",
+        "model": "and",
+        "params": {
+          "high": 5
+        }
+      },
+      {
+        "id": "U3",
+        "rotationDeg": 0,
+        "pins": {
+          "a": "C36",
+          "b": "C37",
+          "out": "C38"
+        },
+        "kind": "device",
+        "model": "or",
+        "params": {
+          "high": 5
+        }
+      },
+      {
+        "id": "U4",
+        "rotationDeg": 0,
+        "pins": {
+          "a": "H36",
+          "out": "H37"
+        },
+        "kind": "device",
+        "model": "not",
+        "params": {
+          "high": 5
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "W1",
+        "start": "B10",
+        "end": "A24",
+        "bends": [],
+        "color": "#49ce85"
+      },
+      {
+        "id": "W2",
+        "start": "B24",
+        "end": "J24",
+        "bends": [],
+        "color": "#49ce85"
+      },
+      {
+        "id": "W3",
+        "start": "I24",
+        "end": "A36",
+        "bends": [],
+        "color": "#49ce85"
+      },
+      {
+        "id": "W4",
+        "start": "B36",
+        "end": "J36",
+        "bends": [],
+        "color": "#49ce85"
+      },
+      {
+        "id": "W5",
+        "start": "B11",
+        "end": "J11",
+        "bends": [],
+        "color": "#5196f8"
+      },
+      {
+        "id": "W6",
+        "start": "J10",
+        "end": "A25",
+        "bends": [],
+        "color": "#49ce85"
+      },
+      {
+        "id": "W7",
+        "start": "B25",
+        "end": "J25",
+        "bends": [],
+        "color": "#49ce85"
+      },
+      {
+        "id": "W8",
+        "start": "I25",
+        "end": "A37",
+        "bends": [],
+        "color": "#49ce85"
+      }
+    ]
+  },
+  "experiment": null
+}

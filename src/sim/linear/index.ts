@@ -28,6 +28,8 @@ function model(branch: Passive, conducting: ReadonlySet<string>) {
 
 function valid(branch: Branch): boolean {
   switch (branch.kind) {
+    case 'device':
+      return false // Multi-terminal devices use the advanced solver.
     case 'resistor':
       return Number.isFinite(branch.resistanceOhms) && branch.resistanceOhms > 0
     case 'led':
@@ -81,7 +83,7 @@ function assemble(
       add(b, b, g)
       add(a, size, offset * g)
       add(b, size, -offset * g)
-    } else {
+    } else if (branch.kind !== 'device') {
       const k = source.get(branch.id)
       if (k === undefined) continue
       add(a, k, 1)
@@ -158,7 +160,8 @@ export function solveLinear(
     if (branch.kind === 'resistor' || branch.kind === 'led') {
       const { ohms, offset } = model(branch, conducting)
       amps = (drop - offset) / ohms
-    } else {
+    } else if (branch.kind === 'device') return fail('invalid-netlist')
+    else {
       if (Math.abs(drop - branch.voltageVolts) > 1e-9 + 1e-9 * Math.abs(branch.voltageVolts)) {
         return fail('unreliable', [branch.id])
       }

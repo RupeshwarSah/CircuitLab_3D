@@ -1,0 +1,327 @@
+{
+  "chromium": "161.0.8219.4",
+  "results": [
+    {
+      "id": "amplifier",
+      "mode": "transient",
+      "red": "B36",
+      "black": "B38",
+      "seconds": 0.00025,
+      "expected": 3.60697,
+      "display": "3.607 V"
+    },
+    {
+      "id": "amplifier",
+      "mode": "transient",
+      "red": "B36",
+      "black": "B38",
+      "seconds": 0.00075,
+      "expected": 3.80597,
+      "display": "3.806 V"
+    },
+    {
+      "id": "comparator",
+      "mode": "dc",
+      "red": "A32",
+      "black": "I15",
+      "expected": -12,
+      "display": "-12.00 V"
+    },
+    {
+      "id": "full-wave",
+      "mode": "transient",
+      "red": "I45",
+      "black": "I49",
+      "seconds": 0.00025,
+      "expected": 8.5657,
+      "display": "8.5657 V"
+    },
+    {
+      "id": "full-wave",
+      "mode": "transient",
+      "red": "I45",
+      "black": "I49",
+      "seconds": 0.00075,
+      "expected": 8.5657,
+      "display": "8.5657 V"
+    },
+    {
+      "id": "half-wave",
+      "mode": "transient",
+      "red": "I36",
+      "black": "I40",
+      "seconds": 0.00025,
+      "expected": 9.2814,
+      "display": "9.2814 V"
+    },
+    {
+      "id": "half-wave",
+      "mode": "transient",
+      "red": "I36",
+      "black": "I40",
+      "seconds": 0.00075,
+      "expected": 0,
+      "display": "-0.00001 V"
+    },
+    {
+      "id": "opamp",
+      "mode": "dc",
+      "red": "I35",
+      "black": "I27",
+      "expected": 5.99982,
+      "display": "+6.000 V"
+    },
+    {
+      "id": "rc-charge",
+      "mode": "transient",
+      "red": "I34",
+      "black": "I35",
+      "seconds": 0.1,
+      "expected": 3.1606,
+      "display": "3.1583 V"
+    },
+    {
+      "id": "rc-charge",
+      "mode": "transient",
+      "red": "I34",
+      "black": "I35",
+      "seconds": 0.5,
+      "expected": 4.9663,
+      "display": "4.9661 V"
+    },
+    {
+      "id": "rc-discharge",
+      "mode": "transient",
+      "red": "I34",
+      "black": "I35",
+      "seconds": 0.1,
+      "expected": 1.8394,
+      "display": "1.8417 V"
+    },
+    {
+      "id": "rc-discharge",
+      "mode": "transient",
+      "red": "I34",
+      "black": "I35",
+      "seconds": 0.5,
+      "expected": 0.0337,
+      "display": "0.033901 V"
+    },
+    {
+      "id": "rl",
+      "mode": "transient",
+      "red": "I34",
+      "black": "I36",
+      "seconds": 0.001,
+      "expected": 1.8394,
+      "display": "1.8417 V"
+    },
+    {
+      "id": "zener",
+      "mode": "dc",
+      "red": "I37",
+      "black": "I34",
+      "expected": 5.12438,
+      "display": "+5.124 V"
+    },
+    {
+      "id": "divider",
+      "mode": "dc",
+      "red": "B34",
+      "black": "B38",
+      "expected": 3,
+      "display": "+3.000 V"
+    },
+    {
+      "id": "ohm",
+      "mode": "dc",
+      "red": "B30",
+      "black": "B34",
+      "expected": 5,
+      "display": "+5.000 V"
+    },
+    {
+      "id": "pot",
+      "mode": "dc",
+      "red": "J31",
+      "black": "I32",
+      "expected": 3.75,
+      "display": "+3.750 V"
+    },
+    {
+      "id": "full-adder",
+      "mode": "dc",
+      "red": "A38",
+      "black": "B17",
+      "expected": 5,
+      "display": "+5.000 V"
+    },
+    {
+      "id": "full-adder",
+      "mode": "dc",
+      "red": "A48",
+      "black": "B17",
+      "expected": 5,
+      "display": "+5.000 V"
+    },
+    {
+      "id": "gates",
+      "mode": "dc",
+      "red": "A26",
+      "black": "I11",
+      "expected": 0,
+      "display": "0.000 V"
+    },
+    {
+      "id": "gates",
+      "mode": "dc",
+      "red": "J26",
+      "black": "I11",
+      "expected": 5,
+      "display": "+5.000 V"
+    },
+    {
+      "id": "gates",
+      "mode": "dc",
+      "red": "A38",
+      "black": "I11",
+      "expected": 5,
+      "display": "+5.000 V"
+    },
+    {
+      "id": "gates",
+      "mode": "dc",
+      "red": "J37",
+      "black": "I11",
+      "expected": 0,
+      "display": "0.000 V"
+    },
+    {
+      "id": "half-adder",
+      "mode": "dc",
+      "red": "A26",
+      "black": "I11",
+      "expected": 0,
+      "display": "0.000 V"
+    },
+    {
+      "id": "half-adder",
+      "mode": "dc",
+      "red": "J26",
+      "black": "I11",
+      "expected": 5,
+      "display": "+5.000 V"
+    },
+    {
+      "id": "bridge",
+      "mode": "dc",
+      "red": "B34",
+      "black": "I34",
+      "expected": 0,
+      "display": "0.000 V"
+    },
+    {
+      "id": "bridge",
+      "mode": "dc",
+      "red": "B34",
+      "black": "I38",
+      "expected": 2.5,
+      "display": "+2.500 V"
+    },
+    {
+      "id": "kirchhoff",
+      "mode": "dc",
+      "red": "I34",
+      "black": "I38",
+      "expected": 3,
+      "display": "+3.000 V"
+    },
+    {
+      "id": "kirchhoff",
+      "mode": "dc",
+      "red": "B22",
+      "black": "I34",
+      "expected": 3,
+      "display": "+3.000 V"
+    },
+    {
+      "id": "superposition",
+      "mode": "dc",
+      "red": "I35",
+      "black": "I39",
+      "expected": 3,
+      "display": "+3.000 V"
+    },
+    {
+      "id": "thevenin",
+      "mode": "dc",
+      "red": "I33",
+      "black": "I37",
+      "expected": 1.5,
+      "display": "+1.500 V"
+    },
+    {
+      "id": "high-pass",
+      "mode": "ac",
+      "red": "I34",
+      "black": "I38",
+      "hz": 159.15494,
+      "expected": -3.0103,
+      "display": "-3.0103 dB / B 45 °"
+    },
+    {
+      "id": "high-pass",
+      "mode": "ac",
+      "red": "I34",
+      "black": "I38",
+      "hz": 15.915494,
+      "expected": -20.0432,
+      "display": "-20.043 dB / B 84.289 °"
+    },
+    {
+      "id": "low-pass",
+      "mode": "ac",
+      "red": "I34",
+      "black": "I35",
+      "hz": 159.15494,
+      "expected": -3.0103,
+      "display": "-3.0103 dB / B -45 °"
+    },
+    {
+      "id": "low-pass",
+      "mode": "ac",
+      "red": "I34",
+      "black": "I35",
+      "hz": 1591.5494,
+      "expected": -20.0432,
+      "display": "-20.043 dB / B -84.289 °"
+    },
+    {
+      "id": "resonance",
+      "mode": "ac",
+      "red": "I42",
+      "black": "I46",
+      "hz": 1591.54943,
+      "expected": 0,
+      "display": "0 dB / B 6.6165e-8 °"
+    },
+    {
+      "id": "sine",
+      "mode": "transient",
+      "red": "I32",
+      "black": "I36",
+      "seconds": 0.00025,
+      "expected": 1,
+      "display": "1 V"
+    },
+    {
+      "id": "sine",
+      "mode": "transient",
+      "red": "I32",
+      "black": "I36",
+      "seconds": 0.00075,
+      "expected": -1,
+      "display": "-1 V"
+    }
+  ]
+}

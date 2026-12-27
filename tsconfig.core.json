@@ -6,6 +6,6 @@
     "composite": true,
     "tsBuildInfoFile": "./.cache/tsconfig.core.tsbuildinfo"
   },
-  "include": ["src/model/**/*.ts", "src/board/**/*.ts", "src/sim/**/*.ts"],
+  "include": ["src/registry/**/*.ts", "src/model/**/*.ts", "src/board/**/*.ts", "src/sim/**/*.ts"],
   "exclude": ["**/*.test.ts"]
 }

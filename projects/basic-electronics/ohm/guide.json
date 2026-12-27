@@ -1,0 +1,15 @@
+{
+  "category": "Basic electronics",
+  "objective": "Predict current from applied voltage and resistance.",
+  "theory": "I = V/R = 5 V / 1 kΩ = 5 mA. Power is 25 mW.",
+  "instructions": "Measure across R1, then select R1 and compare the current. Double its resistance and predict the new current.",
+  "checks": [
+    {
+      "expected": 5,
+      "mode": "dc",
+      "red": "B30",
+      "black": "B34",
+      "observed": 5.0
+    }
+  ]
+}

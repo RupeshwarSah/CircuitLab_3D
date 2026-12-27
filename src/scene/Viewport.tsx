@@ -1,12 +1,14 @@
 import { Canvas, useThree, useFrame } from '@react-three/fiber'
-import { useEffect, memo, useRef } from 'react'
+import { useEffect, memo, useMemo, useRef } from 'react'
 import { Plane, Raycaster, Vector2, Vector3, type Object3D } from 'three'
 import { nearestHole, type PlacementResult } from '../interaction'
 import { findPart, holes, type Lab, type LabState } from '../lab/state'
 import { CameraRig, Lighting, type CameraCommand } from './workbench'
 import { Board } from './board'
 import { Asset } from './assets'
-import { Components, Instruments, PartModel } from './parts'
+import { holeById } from '../board'
+import { batteryPosition, Components, Instruments, PartModel } from './parts'
+import { Bench } from './parts/Bench'
 import { Mat } from './Mat'
 import { Jumper, Jumpers, LooseEnd, type WireCursor } from './wiring'
 
@@ -32,23 +34,30 @@ function PointerInput({
     const at = new Vector3()
     const cursor = new Vector2()
     let start: PointerEvent | null = null
+    let onPlane = false
     function locate(e: PointerEvent) {
       const box = canvas.getBoundingClientRect()
       cursor.set((2 * (e.clientX - box.left)) / box.width - 1, 1 - (2 * (e.clientY - box.top)) / box.height)
       ray.setFromCamera(cursor, camera)
-      if (!ray.ray.intersectPlane(plane, at)) return null
+      onPlane = !!ray.ray.intersectPlane(plane, at) && at.distanceTo(camera.position) <= camera.far
+      if (!onPlane) return null
       return nearestHole(at.x, at.z)
     }
     function move(e: PointerEvent) {
-      if (e.buttons && e.buttons !== 1) return
-      if (start && Math.hypot(e.clientX - start.clientX, e.clientY - start.clientY) > 6) start = null
+      if (e.buttons && (e.buttons !== 1 || !start)) return
+      if (start && Math.hypot(e.clientX - start.clientX, e.clientY - start.clientY) > 6) {
+        start = null
+        leave()
+        return
+      }
       const hole = locate(e)
-      wireCursor.current?.point(at, hole)
+      wireCursor.current?.point(onPlane ? at : null, hole)
       onHover(hole)
     }
     function begin(e: PointerEvent) {
       if (e.button !== 0 || !e.isPrimary) {
         start = null
+        leave()
         return
       }
       start = e
@@ -66,7 +75,13 @@ function PointerInput({
       if (tool === 'select' || tool === 'series') {
         const targets: Object3D[] = []
         scene.traverse((o) => {
-          if (o.userData.partIds || o.userData.part || o.userData.probe || o.userData.instrument)
+          if (
+            o.userData.partIds ||
+            o.userData.part ||
+            o.userData.probe ||
+            o.userData.instrument ||
+            o.userData.scope
+          )
             targets.push(o)
         })
         const hit = ray.intersectObjects(targets, true)[0]
@@ -77,6 +92,7 @@ function PointerInput({
         while (picked) {
           if (picked.userData.part) return lab.choose(hole, picked.userData.part)
           if (tool === 'select' && picked.userData.probe) return lab.startProbe(picked.userData.probe)
+          if (tool === 'select' && picked.userData.scope) return lab.openScope()
           if (tool === 'select' && picked.userData.instrument) {
             return lab.changeMode(
               analysis.meter.mode === 'voltage'
@@ -169,6 +185,19 @@ export const Viewport = memo(function Viewport({
   const { analysis, selection, anchor } = state
   const document = analysis.document
   const selected = findPart(document, selection)
+  const batteries = useMemo(() => document.components.filter((part) => part.kind === 'battery'), [document])
+  const targets = useMemo(() => {
+    if (!selected) return []
+    if ('kind' in selected && selected.kind === 'battery') {
+      const center = new Vector3(...batteryPosition(batteries.indexOf(selected)))
+      center.y = 0
+      return [center.clone().addScalar(12), center.clone().subScalar(12)]
+    }
+    return holes(selected).map((id) => {
+      const hole = holeById.get(id)!
+      return new Vector3(hole.xMm, 0, hole.yMm)
+    })
+  }, [batteries, selected])
   const command = preview?.command
   const invalid = !!preview?.error
   const highlights = preview?.holes ?? (anchor ? [anchor] : selected ? holes(selected) : [])
@@ -182,7 +211,7 @@ export const Viewport = memo(function Viewport({
       onContextMenu={(event) => event.preventDefault()}
     >
       <color attach="background" args={['#202a32']} />
-      <CameraRig command={camera} onZoom={onZoom} />
+      <CameraRig command={camera} onZoom={onZoom} selection={targets} selecting={state.tool === 'select'} />
       <PointerInput
         lab={lab}
         onHover={onHover}
@@ -196,14 +225,8 @@ export const Viewport = memo(function Viewport({
       <Lighting />
       <ShadowUpdates state={state} />
       <Mat />
-      <group
-        position={
-          document.components.filter((p) => p.kind === 'battery').length > 1
-            ? [144, -8, -53]
-            : [113, -8, -47]
-        }
-        rotation={[0, -0.17, 0]}
-      >
+      <Bench batteryCount={batteries.length} probes={state.scopeProbes} />
+      <group position={[144, -8, batteries.length > 1 ? -85 : -47]} rotation={[0, -0.17, 0]}>
         <Asset kind="workbench" />
       </group>
       <Board hovered={hovered} invalid={invalid} selectedHoles={highlights} />
@@ -212,9 +235,7 @@ export const Viewport = memo(function Viewport({
       {command?.kind === 'putComponent' && (
         <PartModel
           part={command.component}
-          index={
-            document.components.filter((c) => c.kind === 'battery' && c.id !== command.component.id).length
-          }
+          index={batteries.filter((c) => c.id !== command.component.id).length}
           selected={false}
           current={null}
           preview

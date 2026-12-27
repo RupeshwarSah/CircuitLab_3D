@@ -1,0 +1,24 @@
+{
+  "category": "Analog electronics",
+  "objective": "Observe stored charge flowing through a resistor.",
+  "theory": "τ = 1 kΩ × 100 µF = 0.1 s. V(t) = 5 exp(−t/τ). At τ expect 1.839 V.",
+  "instructions": "Probe C1 with the scope. Compare the exponential decay to the rise in the charging experiment.",
+  "checks": [
+    {
+      "expected": 1.8394,
+      "mode": "transient",
+      "seconds": 0.1,
+      "red": "I34",
+      "black": "I35",
+      "observed": 1.840317
+    },
+    {
+      "expected": 0.0337,
+      "mode": "transient",
+      "seconds": 0.5,
+      "red": "I34",
+      "black": "I35",
+      "observed": 0.034112
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "category": "Analog electronics",
+  "objective": "Identify one time constant on a rising exponential.",
+  "theory": "τ = 1 kΩ × 100 µF = 0.1 s. V(t) = 5(1 − exp(−t/τ)). At τ expect 3.161 V.",
+  "instructions": "Use the scope across C1. Show 0.5 s and compare at 0.1 s and 0.5 s.",
+  "checks": [
+    {
+      "expected": 3.1606,
+      "mode": "transient",
+      "seconds": 0.1,
+      "red": "I34",
+      "black": "I35",
+      "observed": 3.159683
+    },
+    {
+      "expected": 4.9663,
+      "mode": "transient",
+      "seconds": 0.5,
+      "red": "I34",
+      "black": "I35",
+      "observed": 4.965888
+    }
+  ]
+}

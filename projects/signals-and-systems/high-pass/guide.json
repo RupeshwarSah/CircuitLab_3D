@@ -1,0 +1,26 @@
+{
+  "category": "Signals and systems",
+  "objective": "Reject low frequencies with a series capacitor.",
+  "theory": "fc = 1/(2πRC) = 159.15 Hz. H = j f/fc ÷ (1 + j f/fc), giving +45° at cutoff.",
+  "instructions": "Sweep AC1 and measure across R1. Check attenuation a decade below cutoff.",
+  "checks": [
+    {
+      "expected": -3.0103,
+      "mode": "ac",
+      "hz": 159.15494,
+      "phase": 45,
+      "red": "I34",
+      "black": "I38",
+      "observed": -3.0103
+    },
+    {
+      "expected": -20.0432,
+      "mode": "ac",
+      "hz": 15.915494,
+      "phase": 84.2894,
+      "red": "I34",
+      "black": "I38",
+      "observed": -20.043214
+    }
+  ]
+}

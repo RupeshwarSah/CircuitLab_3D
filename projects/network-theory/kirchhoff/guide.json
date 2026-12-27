@@ -1,0 +1,22 @@
+{
+  "category": "Network theory",
+  "objective": "Check conservation of charge and the voltage sum around a loop.",
+  "theory": "R2 ∥ R3 = 1 kΩ. R1 carries 3 mA, split into two 1.5 mA currents. The drops sum to 3 + 3 = 6 V.",
+  "instructions": "Measure both drops and select each resistor to check its branch current.",
+  "checks": [
+    {
+      "expected": 3,
+      "mode": "dc",
+      "red": "I34",
+      "black": "I38",
+      "observed": 3.0
+    },
+    {
+      "expected": 3,
+      "mode": "dc",
+      "red": "B22",
+      "black": "I34",
+      "observed": 3.0
+    }
+  ]
+}

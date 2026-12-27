@@ -1,0 +1,15 @@
+{
+  "category": "Network theory",
+  "objective": "Predict the loaded voltage from both equivalent circuits.",
+  "theory": "The unloaded divider gives Vth = 3 V. Rth = 1 kΩ ∥ 1 kΩ = 500 Ω. IN = Vth/Rth = 6 mA. With 500 Ω load, 6 mA × 250 Ω = 1.5 V.",
+  "instructions": "Measure R3. Remove it and measure the output across R2. Verify the unloaded prediction.",
+  "checks": [
+    {
+      "expected": 1.5,
+      "mode": "dc",
+      "red": "I33",
+      "black": "I37",
+      "observed": 1.5
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "category": "Analog electronics",
+  "objective": "Observe polarity selection by a silicon diode.",
+  "theory": "Vpeak ≈ (10 − 0.7) × 1000/1002 = 9.281 V. Negative half cycles are blocked.",
+  "instructions": "Probe R1 with the scope for 3 ms. Compare peaks and troughs.",
+  "checks": [
+    {
+      "expected": 9.2814,
+      "mode": "transient",
+      "seconds": 0.00025,
+      "red": "I36",
+      "black": "I40",
+      "observed": 9.281437
+    },
+    {
+      "expected": 0,
+      "mode": "transient",
+      "seconds": 0.00075,
+      "red": "I36",
+      "black": "I40",
+      "observed": -1e-05
+    }
+  ]
+}

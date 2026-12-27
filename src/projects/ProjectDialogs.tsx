@@ -26,9 +26,14 @@ export function Popup({ title, children, onClose, anchor }: PopupProps) {
       style={anchor && { left: anchor.left, top: anchor.bottom + 6 }}
       aria-label={anchor ? title : undefined}
       aria-labelledby={anchor ? undefined : heading}
-      onCancel={event => { event.preventDefault(); onClose?.() }}
-      onClick={event => { if (event.target === event.currentTarget) onClose?.() }}
-      onKeyDown={event => {
+      onCancel={(event) => {
+        event.preventDefault()
+        onClose?.()
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose?.()
+      }}
+      onKeyDown={(event) => {
         if (!anchor || (event.key !== 'ArrowDown' && event.key !== 'ArrowUp')) return
         const buttons = Array.from(event.currentTarget.querySelectorAll('button'))
         const index = buttons.indexOf(event.target as HTMLButtonElement)
@@ -42,7 +47,9 @@ export function Popup({ title, children, onClose, anchor }: PopupProps) {
           <header>
             <h2 id={heading}>{title}</h2>
             {onClose && (
-              <button type="button" aria-label="Close dialog" onClick={onClose}><X size={16} /></button>
+              <button type="button" aria-label="Close dialog" onClick={onClose}>
+                <X size={16} />
+              </button>
             )}
           </header>
         )}
@@ -55,6 +62,7 @@ export function Popup({ title, children, onClose, anchor }: PopupProps) {
 interface MenuProps {
   anchor: DOMRect
   onClose: () => void
+  onInsert?: (() => void) | undefined
   onNew: () => void
   onDemo: () => void
   onOpen: () => void
@@ -67,22 +75,50 @@ export function ProjectMenu(props: MenuProps) {
   const fileInput = useRef<HTMLInputElement>(null)
   return (
     <Popup title="Projects" anchor={props.anchor} onClose={props.onClose}>
-      <button onClick={props.onNew}><FilePlus2 />New circuit</button>
-      <button onClick={props.onOpen}><FolderOpen />Open project</button>
-      <button onClick={props.onSaveAs}><Save />Save as</button>
+      <button onClick={props.onNew}>
+        <FilePlus2 />
+        New circuit
+      </button>
+      <button onClick={props.onOpen}>
+        <FolderOpen />
+        Open project
+      </button>
+      {props.onInsert && (
+        <button onClick={props.onInsert}>
+          <CircuitBoard />
+          Insert subcircuit
+        </button>
+      )}
+      <button onClick={props.onSaveAs}>
+        <Save />
+        Save as
+      </button>
       <hr />
       <input
-        type="file" accept=".json,application/json" hidden ref={fileInput} aria-label="Import JSON"
-        onChange={event => {
+        type="file"
+        accept=".json,application/json"
+        hidden
+        ref={fileInput}
+        aria-label="Import JSON"
+        onChange={(event) => {
           const file = event.currentTarget.files?.[0]
           event.currentTarget.value = ''
           if (file) props.onImport(file)
         }}
       />
-      <button onClick={() => fileInput.current?.click()}><Upload />Import JSON</button>
-      <button onClick={props.onExport}><Download />Export JSON</button>
+      <button onClick={() => fileInput.current?.click()}>
+        <Upload />
+        Import JSON
+      </button>
+      <button onClick={props.onExport}>
+        <Download />
+        Export JSON
+      </button>
       <hr />
-      <button onClick={props.onDemo}><CircuitBoard />Load demo</button>
+      <button onClick={props.onDemo}>
+        <CircuitBoard />
+        Load demo
+      </button>
     </Popup>
   )
 }
@@ -98,18 +134,28 @@ export function SaveDialog({ name, saving, onSave, onClose }: SaveProps) {
   const [value, setValue] = useState(name)
   return (
     <Popup title="Save as" onClose={saving ? undefined : onClose}>
-      <form onSubmit={event => { event.preventDefault(); onSave(value.trim()) }}>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault()
+          onSave(value.trim())
+        }}
+      >
         <label>
           Project name
           <input
-            data-initial-focus required value={value} disabled={saving}
-            onFocus={event => event.currentTarget.select()}
-            onChange={event => setValue(event.target.value)}
+            data-initial-focus
+            required
+            value={value}
+            disabled={saving}
+            onFocus={(event) => event.currentTarget.select()}
+            onChange={(event) => setValue(event.target.value)}
           />
         </label>
         <p>Save a new copy in this browser. Export JSON to use it on another device.</p>
         <footer>
-          <button type="button" disabled={saving} onClick={onClose}>Cancel</button>
+          <button type="button" disabled={saving} onClick={onClose}>
+            Cancel
+          </button>
           <button type="submit" className={styles.primary} disabled={!value.trim() || saving}>
             {saving ? 'Saving…' : 'Save project'}
           </button>

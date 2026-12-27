@@ -1,0 +1,381 @@
+{
+  "capacitor": {
+    "url": "/v2/components/capacitor.glb",
+    "pins": {
+      "pin_0": [
+        0,
+        0,
+        0
+      ],
+      "pin_1": [
+        2.54,
+        0,
+        0
+      ]
+    },
+    "triangles": 848,
+    "batches": 2,
+    "bytes": 28164
+  },
+  "inductor": {
+    "url": "/v2/components/inductor.glb",
+    "pins": {
+      "pin_0": [
+        0,
+        0,
+        0
+      ],
+      "pin_1": [
+        5.08,
+        0,
+        0
+      ]
+    },
+    "triangles": 1620,
+    "batches": 2,
+    "bytes": 51888
+  },
+  "potentiometer": {
+    "url": "/v2/components/potentiometer.glb",
+    "pins": {
+      "pin_0": [
+        0,
+        0,
+        0
+      ],
+      "pin_1": [
+        2.54,
+        0,
+        0
+      ],
+      "pin_2": [
+        5.08,
+        0,
+        0
+      ]
+    },
+    "triangles": 598,
+    "batches": 3,
+    "bytes": 23720
+  },
+  "diode": {
+    "url": "/v2/components/diode.glb",
+    "pins": {
+      "pin_0": [
+        0,
+        0,
+        0
+      ],
+      "pin_1": [
+        7.62,
+        0,
+        0
+      ]
+    },
+    "triangles": 380,
+    "batches": 2,
+    "bytes": 14032
+  },
+  "zener": {
+    "url": "/v2/components/zener.glb",
+    "pins": {
+      "pin_0": [
+        0,
+        0,
+        0
+      ],
+      "pin_1": [
+        7.62,
+        0,
+        0
+      ]
+    },
+    "triangles": 456,
+    "batches": 2,
+    "bytes": 18276
+  },
+  "npn": {
+    "url": "/v2/components/npn.glb",
+    "pins": {
+      "pin_0": [
+        0,
+        0,
+        0
+      ],
+      "pin_1": [
+        2.54,
+        0,
+        0
+      ],
+      "pin_2": [
+        5.08,
+        0,
+        0
+      ]
+    },
+    "triangles": 370,
+    "batches": 2,
+    "bytes": 13636
+  },
+  "pnp": {
+    "url": "/v2/components/pnp.glb",
+    "pins": {
+      "pin_0": [
+        0,
+        0,
+        0
+      ],
+      "pin_1": [
+        2.54,
+        0,
+        0
+      ],
+      "pin_2": [
+        5.08,
+        0,
+        0
+      ]
+    },
+    "triangles": 370,
+    "batches": 2,
+    "bytes": 13636
+  },
+  "nmos": {
+    "url": "/v2/components/nmos.glb",
+    "pins": {
+      "pin_0": [
+        0,
+        0,
+        0
+      ],
+      "pin_1": [
+        2.54,
+        0,
+        0
+      ],
+      "pin_2": [
+        5.08,
+        0,
+        0
+      ]
+    },
+    "triangles": 554,
+    "batches": 2,
+    "bytes": 19084
+  },
+  "opamp": {
+    "url": "/v2/components/opamp.glb",
+    "pins": {
+      "pin_0": [
+        0,
+        0,
+        0
+      ],
+      "pin_1": [
+        2.54,
+        0,
+        0
+      ],
+      "pin_2": [
+        5.08,
+        0,
+        0
+      ]
+    },
+    "triangles": 1130,
+    "batches": 2,
+    "bytes": 35600
+  },
+  "comparator": {
+    "url": "/v2/components/comparator.glb",
+    "pins": {
+      "pin_0": [
+        0,
+        0,
+        0
+      ],
+      "pin_1": [
+        2.54,
+        0,
+        0
+      ],
+      "pin_2": [
+        5.08,
+        0,
+        0
+      ]
+    },
+    "triangles": 1132,
+    "batches": 2,
+    "bytes": 35740
+  },
+  "and": {
+    "url": "/v2/components/and.glb",
+    "pins": {
+      "pin_0": [
+        0,
+        0,
+        0
+      ],
+      "pin_1": [
+        2.54,
+        0,
+        0
+      ],
+      "pin_2": [
+        5.08,
+        0,
+        0
+      ]
+    },
+    "triangles": 1142,
+    "batches": 2,
+    "bytes": 36440
+  },
+  "or": {
+    "url": "/v2/components/or.glb",
+    "pins": {
+      "pin_0": [
+        0,
+        0,
+        0
+      ],
+      "pin_1": [
+        2.54,
+        0,
+        0
+      ],
+      "pin_2": [
+        5.08,
+        0,
+        0
+      ]
+    },
+    "triangles": 1134,
+    "batches": 2,
+    "bytes": 35880
+  },
+  "xor": {
+    "url": "/v2/components/xor.glb",
+    "pins": {
+      "pin_0": [
+        0,
+        0,
+        0
+      ],
+      "pin_1": [
+        2.54,
+        0,
+        0
+      ],
+      "pin_2": [
+        5.08,
+        0,
+        0
+      ]
+    },
+    "triangles": 1132,
+    "batches": 2,
+    "bytes": 35740
+  },
+  "not": {
+    "url": "/v2/components/not.glb",
+    "pins": {
+      "pin_0": [
+        0,
+        0,
+        0
+      ],
+      "pin_1": [
+        2.54,
+        0,
+        0
+      ]
+    },
+    "triangles": 1086,
+    "batches": 2,
+    "bytes": 34588
+  },
+  "ac": {
+    "url": "/v2/instruments/ac.glb",
+    "pins": {
+      "pin_0": [
+        0,
+        0,
+        0
+      ],
+      "pin_1": [
+        5.08,
+        0,
+        0
+      ]
+    },
+    "triangles": 650,
+    "batches": 2,
+    "bytes": 26864
+  },
+  "generator": {
+    "url": "/v2/instruments/generator.glb",
+    "pins": {
+      "pin_0": [
+        0,
+        0,
+        0
+      ],
+      "pin_1": [
+        5.08,
+        0,
+        0
+      ]
+    },
+    "triangles": 656,
+    "batches": 2,
+    "bytes": 27220
+  },
+  "scope": {
+    "url": "/v2/instruments/scope.glb",
+    "pins": {
+      "jack_0": [
+        -18,
+        14,
+        11.4
+      ],
+      "jack_1": [
+        -12,
+        14,
+        11.4
+      ],
+      "jack_2": [
+        -5,
+        14,
+        11.4
+      ],
+      "jack_3": [
+        1,
+        14,
+        11.4
+      ]
+    },
+    "triangles": 3104,
+    "batches": 2,
+    "bytes": 119580
+  },
+  "battery": {
+    "url": "/v2/instruments/battery.glb",
+    "pins": {
+      "pin_positive": [
+        23.5,
+        8.5,
+        -6.35
+      ],
+      "pin_negative": [
+        23.5,
+        8.5,
+        6.35
+      ]
+    },
+    "triangles": 1592,
+    "batches": 2,
+    "bytes": 57212
+  }
+}

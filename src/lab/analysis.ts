@@ -1,10 +1,11 @@
+import { messages } from '../sim/advanced'
 import { board } from '../board'
-import type { CircuitDocument, ExperimentContext, MeterState, SimulationResult } from '../contracts'
+import type { CircuitDocument, ExperimentContext, Measurement, MeterState, SimulationResult } from '../contracts'
 import { solveCircuit } from '../sim/led'
 import { measure, seriesConnection } from '../sim/meter'
 import { buildNetlist } from '../sim/topology'
 
-export type Analysis = ExperimentContext & { meter: MeterState }
+export type Analysis = ExperimentContext & { meter: MeterState; readonly measurement: Measurement }
 
 export function analyze(
   document: CircuitDocument,
@@ -41,7 +42,8 @@ export function branchCurrent(solution: SimulationResult, id: string) {
 }
 
 const explanations: Record<string, string> = {
-  'source-short': 'Supply short. Disconnect the path between battery terminals.',
+  ...messages,
+  'source-short': 'Supply short. Disconnect the path between source terminals.',
   'contradictory-source': 'The voltage sources disagree. Check their polarity and wiring.',
   'redundant-source': 'Parallel ideal sources have indeterminate currents.',
   'led-overload': 'LED above 20 mA. Increase the series resistance.',

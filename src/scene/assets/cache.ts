@@ -11,34 +11,40 @@ interface Model {
 
 const cache = new Map<string, Model>()
 
-async function load(record: ModelEntry, kind: AssetKind) {
+type Verify = (source: Group) => boolean
+
+async function load(url: string, verify: Verify) {
   // These assets are optional. Handle a failed request or parse before
   // React renders so a bad model can't propagate an error to the canvas.
-  const gltf = await loader.loadAsync(record.url).catch(() => null)
+  const gltf = await loader.loadAsync(url).catch(() => null)
   if (!gltf?.scene) return null
-  if (compatible(gltf.scene, kind, record)) return gltf.scene
+  if (verify(gltf.scene)) return gltf.scene
   disposeShared(gltf.scene)
   return null
 }
 
 /** Share in-flight loads and source geometry. The final release waits for a
  * pending load before disposing, even if the part was immediately deleted. */
-export function acquire(record: ModelEntry, kind: AssetKind) {
-  const model = cache.get(record.url) ?? { users: 0, ready: load(record, kind) }
-  cache.set(record.url, model)
+export function acquireSource(url: string, verify: Verify) {
+  const model = cache.get(url) ?? { users: 0, ready: load(url, verify) }
+  cache.set(url, model)
   model.users++
   return {
     ready: model.ready,
     release() {
       model.users--
       void model.ready.then(source => {
-        if (model.users === 0 && cache.get(record.url) === model) {
-          cache.delete(record.url)
+        if (model.users === 0 && cache.get(url) === model) {
+          cache.delete(url)
           if (source) disposeShared(source)
         }
       })
     },
   }
+}
+
+export function acquire(record: ModelEntry, kind: AssetKind) {
+  return acquireSource(record.url, source => compatible(source, kind, record))
 }
 
 export function subscribe(kind: AssetKind, display: (model: Group) => void) {
