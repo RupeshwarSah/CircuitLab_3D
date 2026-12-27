@@ -16,15 +16,20 @@ blob-report/
 test-results/
 /.playwright/
 /.playwright-browsers/
+/playwright/.sessions/
+/playwright-traces/
 
 # Local tools, downloaded Blender distributions and intermediate exports.
-# Keep assets/blender/ sources and the published GLBs in public/models/.
+# Keep the Blender scripts, metadata and optimized GLBs in public/.
 .cache/
 /.tools/
 /blender-[0-9]*-linux-*/
 /blender-[0-9]*-linux-*.tar.*
 /blender-[0-9]*-windows-*.zip
 /blender-[0-9]*-macos-*.dmg
+/blender-[0-9]*-windows-*/
+/blender-[0-9]*.msi
+/blender-[0-9]*-linux-*.tar
 __pycache__/
 *.py[cod]
 *.blend[0-9]*
@@ -39,6 +44,11 @@ __pycache__/
 .env.*
 !.env.example
 .npmrc
+.netrc
+.git-credentials
+*.kdbx
+*.jks
+*.p8
 .aws/
 .ssh/
 *.pem
@@ -47,9 +57,11 @@ __pycache__/
 *.pfx
 credentials.json
 secrets.json
-/.codex/auth.json
-/.codex/sessions/
-/.codex/history.jsonl
+/.codex/*
+!/.codex/config.toml
+!/.codex/agents/
+/.codex/agents/*
+!/.codex/agents/*.toml
 
 # Logs, temporary files and local editor state
 *.log
@@ -62,5 +74,7 @@ secrets.json
 .DS_Store
 Thumbs.db
 /.idea/
+/.vscode/
+*.code-workspace
 /tmp/
 /temp/

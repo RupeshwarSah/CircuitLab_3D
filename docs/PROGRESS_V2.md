@@ -75,7 +75,7 @@ See [browser acceptance tests](../tests/e2e/signal.spec.ts), [component coverage
 
 ## Verification of the integrated checkout
 
-Local implementation commits are 3c950d9 (worker configuration and contracts), 418915a (initial integrated V2) and 5ab2179 (stateful modules and guide tools). The V1 tag and main still resolve to a6693fc.
+Local implementation commits are 3c950d9 (worker configuration and contracts), 418915a (initial integrated V2) and 5ab2179 (stateful modules and guide tools). At this checkpoint both the V1 tag and main resolved to a6693fc.
 
 | Check | Lead result |
 | --- | --- |
@@ -88,3 +88,13 @@ Local implementation commits are 3c950d9 (worker configuration and contracts), 4
 | Hardware performance | 3 checks passed on Intel UHD Graphics. The populated scene used 118 main-pass draws and 111,264 triangles. Combined orbit and wiring p95 ranged from 19.1 to 32.0 ms over five runs. Wiring alone peaked at 33.4 ms. Geometry and texture counts passed the 20-cycle load and clear check. |
 
 The full 65-case run used 5ab2179. Final review found that a long parameter list could push placement controls below the fold. Commit cfaa616 keeps the dialog actions visible. The final build, type checks, lint and 391 unit tests passed again. Eight targeted development-browser checks passed, followed by both new laptop layout checks on the rebuilt production bundle. The live development server was independently checked at cfaa616. Only documentation and captures changed afterward.
+
+## Publication checks
+
+The same five workers reviewed controls, component support, assets, simulation and project storage for the README. The lead checked the release independently from a fresh local clone of 62888cd. The application source and dependency lockfile are unchanged.
+
+- Node.js 24.24.0 and npm 11.21.3 installed the locked dependencies. Both TypeScript configurations, lint, 391 Vitest tests, the seven original GLB checks and the production build passed.
+- Playwright ran against the production preview on port 4173. All 31 workflows passed in both Chromium and Firefox. Five visual and rendering checks passed, including the camera and wire alignment test.
+- Three performance checks passed on Intel UHD Graphics. The combined orbit and wiring frame time was 27.1–32.6 ms at the 95th percentile across five runs. The slowest wiring-only run reached 49 ms at the 95th percentile. Resource counts passed the 20-cycle load and clear check.
+- The separate Chromium checks reproduced 48 measurements across 26 gallery circuits. The development server alignment fixture verified 50 terminals across 19 packages. Maximum positional error was below 0.000007 mm.
+- The [README walkthroughs](../README.md#example-circuits) were built on blank boards. The divider measured +2.500 V and +2.500 mA. At 20 ms/div the charging capacitor reached 3.1597 V at 100 ms. The gallery uses 50 ms/div, which explains the slightly different reading above. The low-pass sweep marked 159.15 Hz. The [screenshots](screenshots/) came from the production preview.
