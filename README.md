@@ -1,12 +1,22 @@
 # CircuitLab 3D
 
-CircuitLab 3D is a browser-based electronics lab for building circuits on an 830-socket breadboard. It connects the wiring on the board to a local circuit solver. Move a jumper, change a resistor or open a switch and the DC readings update immediately.
+An interactive 3D electronics laboratory for building, exploring and simulating electronic circuits.
+
+[Live Demo](https://circuitlab-3d-iota.vercel.app) · [Source Code](https://github.com/RupeshwarSah/CircuitLab_3D)
+
+The 830-socket breadboard connects directly to a circuit solver running in your browser. Move a jumper, change a resistor or open a switch and the DC readings update immediately.
 
 Students can use it to practise breadboard wiring, check hand calculations and compare a circuit's DC operating point, transient response and linear AC frequency response. Start with a blank board or open one of 26 editable experiments.
 
 ![LED starter circuit on the 3D breadboard with the meter reading 2.130 V](docs/screenshots/workbench.jpg)
 
 [Install](#installation) · [Workbench guide](#how-to-use-circuitlab-3d) · [Build a voltage divider](#1-measure-a-voltage-divider) · [Measure an RC circuit](#2-watch-a-capacitor-charge) · [Laboratory projects](#laboratory-projects) · [Contribute](#contributing)
+
+## Live Demo
+
+[Open CircuitLab 3D in your browser](https://circuitlab-3d-iota.vercel.app). No installation or account is required. Use a desktop browser with WebGL 2 for the 3D workbench. Try toggling the switch in **LED starter**, or choose **Project gallery** to open a lab.
+
+Circuits and custom variants are saved locally in your browser. They do not sync across devices, browser profiles or site addresses. Use **Projects → Export JSON** to back up a circuit before clearing site data, then **Import JSON** to reopen it elsewhere.
 
 ## Features and screenshots
 

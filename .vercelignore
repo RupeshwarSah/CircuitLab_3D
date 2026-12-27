@@ -1,0 +1,36 @@
+# Local tooling, credentials and generated files
+.cache/
+.codex/
+.agents/
+.aws/
+.ssh/
+.vercel/
+.env
+.env.*
+*.local
+*.key
+*.pem
+*.p12
+*.pfx
+.npmrc
+.netrc
+.git-credentials
+credentials.json
+secrets.json
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.log
+*.tsbuildinfo
+
+# Vite needs the model metadata, project JSON and public GLBs.
+assets/blender/
+assets/v2/source/
+assets/v2/previews/
+docs/
+projects/evidence/
+tools/
+blender-*
+*.blend*
